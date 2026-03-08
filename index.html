@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>樊江琴的拼豆工作室 🌸</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+:root{
+  --bg:#fff9f5;--surface:#fff;--surface2:#fff3ee;--surface3:#ffeae0;
+  --border:#ffd6c8;--border2:#ffe8e0;
+  --accent:#ff7eb3;--accent2:#ffb347;--accent3:#7ec8e3;
+  --green:#4CAF7D;--red:#e85c5c;
+  --text:#3d2c2c;--muted:#b08080;--muted2:#c8a0a0;
+  --shadow:rgba(255,126,179,.14);--shadow2:rgba(0,0,0,.08);
+  --radius:14px;--radius-sm:9px;
+  --sidebar:288px;--header:52px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans SC',sans-serif;
+  display:flex;flex-direction:column;touch-action:none;
+  background-image:radial-gradient(circle at 8% 15%,rgba(255,126,179,.06) 0%,transparent 45%),
+    radial-gradient(circle at 92% 85%,rgba(126,200,227,.06) 0%,transparent 45%);}
+
+/* ── HEADER ── */
+header{height:var(--header);background:var(--surface);border-bottom:1.5px solid var(--border);
+  display:flex;align-items:center;padding:0 10px;gap:6px;
+  box-shadow:0 2px 10px var(--shadow);z-index:200;flex-shrink:0;
+  overflow-x:auto;overflow-y:hidden;}
+header::-webkit-scrollbar{height:0;}
+.logo{font-family:'Ma Shan Zheng',serif;font-size:19px;color:var(--accent);
+  display:flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0;margin-right:2px;}
+.logo-spin{display:inline-block;animation:spin 5s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hsep{width:1px;height:20px;background:var(--border);flex-shrink:0;margin:0 2px;}
+.hbtn{padding:6px 10px;border:1.5px solid var(--border);border-radius:18px;
+  background:var(--surface);color:var(--muted);font-size:12px;cursor:pointer;
+  font-family:'Noto Sans SC',sans-serif;transition:all .15s;
+  display:flex;align-items:center;gap:4px;white-space:nowrap;flex-shrink:0;
+  user-select:none;-webkit-user-select:none;}
+.hbtn:hover{border-color:var(--accent);color:var(--accent);background:#fff4f9;}
+.hbtn.on{border-color:var(--accent);color:var(--accent);background:#fff0f7;font-weight:500;}
+.hbtn.pri{background:var(--accent);color:#fff;border-color:var(--accent);}
+.hbtn.pri:hover{background:#e8609f;}
+.hbtn.sec{background:linear-gradient(135deg,var(--accent2),#e08820);color:#fff;border-color:var(--accent2);}
+.hbtn.sec:hover{background:linear-gradient(135deg,#f0a030,#c87010);}
+.hbtn.danger{border-color:var(--red);color:var(--red);}
+.hbtn.danger:hover{background:rgba(232,92,92,.08);}
+.zbadge{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);
+  background:var(--surface2);border:1px solid var(--border2);padding:3px 8px;
+  border-radius:18px;min-width:50px;text-align:center;flex-shrink:0;}
+
+/* ── LAYOUT ── */
+.app{display:flex;flex:1;overflow:hidden;}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sidebar);min-width:var(--sidebar);background:var(--surface);
+  border-right:1.5px solid var(--border);overflow-y:auto;display:flex;flex-direction:column;
+  flex-shrink:0;}
+.sidebar::-webkit-scrollbar{width:3px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+.ss{border-bottom:1px solid var(--border2);padding:11px 13px;}
+.stitle{font-size:10.5px;font-weight:700;color:var(--accent);letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:9px;display:flex;align-items:center;gap:5px;}
+
+/* upload */
+.upzone{border:2px dashed var(--border);border-radius:var(--radius);
+  padding:16px 10px;text-align:center;cursor:pointer;transition:all .2s;
+  background:var(--surface2);}
+.upzone:hover,.upzone.drag{border-color:var(--accent);background:#fff0f7;}
+.upzone-icon{font-size:24px;margin-bottom:4px;}
+.upzone-text{font-size:11px;color:var(--muted);line-height:1.5;}
+.upzone-text b{color:var(--accent);display:block;font-size:12px;}
+.thumbcard{border-radius:var(--radius-sm);overflow:hidden;border:1.5px solid var(--border);
+  position:relative;margin-top:8px;cursor:pointer;}
+.thumbcard img{width:100%;height:96px;object-fit:cover;display:block;}
+.thumbinfo{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);
+  color:#fff;font-size:10px;padding:3px 7px;font-family:'JetBrains Mono',monospace;
+  display:flex;justify-content:space-between;}
+.thumbchange{position:absolute;top:5px;right:5px;background:rgba(255,126,179,.9);
+  color:#fff;font-size:10px;padding:2px 7px;border-radius:10px;}
+
+/* controls */
+.crow{display:flex;align-items:center;margin-bottom:7px;gap:5px;}
+.clabel{font-size:11.5px;color:var(--muted);flex:1;}
+.cval{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);min-width:28px;text-align:right;}
+input[type=range]{width:100%;-webkit-appearance:none;height:4px;
+  background:linear-gradient(to right,var(--accent) var(--pct,50%),var(--border) var(--pct,50%));
+  border-radius:2px;outline:none;cursor:pointer;margin-top:2px;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;
+  background:#fff;border:2.5px solid var(--accent);border-radius:50%;cursor:pointer;
+  box-shadow:0 1px 4px var(--shadow);}
+.togrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.tog{width:34px;height:20px;border-radius:10px;background:var(--border);
+  position:relative;cursor:pointer;transition:background .2s;flex-shrink:0;}
+.tog.on{background:var(--accent);}
+.tog::after{content:'';width:14px;height:14px;background:#fff;border-radius:50%;
+  position:absolute;top:3px;left:3px;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.18);}
+.tog.on::after{transform:translateX(14px);}
+.chips{display:flex;flex-wrap:wrap;gap:4px;}
+.chip{padding:3px 9px;border:1.5px solid var(--border);border-radius:16px;
+  font-size:11px;color:var(--muted);cursor:pointer;transition:all .13s;
+  font-family:'Noto Sans SC',sans-serif;user-select:none;white-space:nowrap;}
+.chip:hover{border-color:var(--accent);color:var(--accent);}
+.chip.on{border-color:var(--accent);background:#fff0f7;color:var(--accent);font-weight:500;}
+
+/* gen btn */
+.genbtn{width:100%;padding:12px;border:none;border-radius:var(--radius);
+  background:linear-gradient(135deg,var(--accent),#e860a0);color:#fff;
+  font-size:14px;font-weight:700;cursor:pointer;font-family:'Noto Sans SC',sans-serif;
+  box-shadow:0 4px 14px var(--shadow);transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:7px;}
+.genbtn:hover{transform:translateY(-1px);box-shadow:0 6px 18px var(--shadow);}
+.genbtn:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+.progwrap{width:100%;height:5px;background:var(--border2);border-radius:3px;overflow:hidden;margin-top:7px;display:none;}
+.progbar{height:100%;background:linear-gradient(to right,var(--accent),var(--accent2));transition:width .15s;border-radius:3px;}
+
+/* ── STATS ── */
+.stats-brand-group{margin-bottom:10px;}
+.sbg-header{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:7px;
+  cursor:pointer;transition:background .15s;margin-bottom:4px;}
+.sbg-header:hover{background:var(--surface2);}
+.sbg-arrow{font-size:10px;color:var(--muted);transition:transform .15s;flex-shrink:0;}
+.sbg-arrow.open{transform:rotate(90deg);}
+.sbg-name{font-size:11px;font-weight:600;color:var(--text);flex:1;}
+.sbg-badge{font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--muted);
+  background:var(--surface2);padding:1px 5px;border-radius:8px;}
+.sbg-used{font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--accent);}
+.sbg-items{display:none;padding-left:6px;}
+.sbg-items.open{display:block;}
+.crow-color{display:flex;align-items:center;gap:6px;padding:3px 5px;border-radius:6px;
+  transition:background .13s;cursor:pointer;margin-bottom:2px;}
+.crow-color:hover{background:var(--surface2);}
+.cc-dot{width:13px;height:13px;border-radius:3px;flex-shrink:0;border:1px solid rgba(0,0,0,.08);}
+.cc-name{font-size:10.5px;color:var(--text);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.cc-code{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--muted);background:var(--surface2);padding:1px 4px;border-radius:3px;}
+.cc-count{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);flex-shrink:0;}
+
+/* strip swatches */
+.swatch-strip{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:8px;}
+.sw{width:20px;height:20px;border-radius:4px;border:1.5px solid #fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.13);cursor:pointer;position:relative;transition:transform .12s;}
+.sw:hover{transform:scale(1.35);z-index:5;}
+.sw-tip{display:none;position:absolute;bottom:125%;left:50%;transform:translateX(-50%);
+  background:rgba(0,0,0,.82);color:#fff;font-size:9.5px;padding:3px 6px;
+  border-radius:5px;white-space:nowrap;pointer-events:none;z-index:30;line-height:1.4;}
+.sw:hover .sw-tip{display:block;}
+
+/* suggest */
+.sugitem{display:flex;align-items:center;gap:6px;padding:5px 8px;
+  border:1.5px solid var(--border2);border-radius:8px;cursor:pointer;transition:all .13s;margin-bottom:3px;}
+.sugitem:hover{border-color:var(--accent);background:#fff4f9;}
+.sug-dot{width:15px;height:15px;border-radius:4px;flex-shrink:0;}
+.sug-info{flex:1;font-size:11px;}
+.sug-name{color:var(--text);font-weight:500;}
+.sug-sub{color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:9.5px;}
+.sug-pct{font-size:10px;color:var(--green);font-weight:600;}
+
+/* small btn */
+.sbtn{padding:4px 9px;border:1.5px solid var(--accent);border-radius:9px;background:none;
+  color:var(--accent);font-size:11px;cursor:pointer;font-family:'Noto Sans SC',sans-serif;
+  transition:all .13s;white-space:nowrap;}
+.sbtn:hover{background:#fff0f7;}
+.sbtn.danger{border-color:var(--red);color:var(--red);}
+.sbtn.danger:hover{background:rgba(232,92,92,.07);}
+
+/* ── CANVAS ── */
+.canvaswrap{flex:1;display:flex;flex-direction:column;overflow:hidden;
+  background:#f8f4f1;position:relative;
+  background-image:linear-gradient(rgba(255,182,193,.09) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,182,193,.09) 1px,transparent 1px);
+  background-size:24px 24px;}
+.viewport{flex:1;overflow:hidden;position:relative;cursor:grab;}
+.viewport.grabbing{cursor:grabbing;}
+.viewport.tool-paint{cursor:crosshair;}
+.viewport.tool-erase{cursor:cell;}
+.viewport.tool-pick{cursor:crosshair;}
+.canvas-stage{position:absolute;transform-origin:0 0;}
+#mc{display:block;border-radius:6px;box-shadow:0 6px 32px rgba(0,0,0,.15);}
+.empty-state{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:11px;pointer-events:none;}
+.eb-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;}
+.eb{width:15px;height:15px;border-radius:50%;}
+.empty-msg{font-size:14px;color:var(--muted);font-weight:500;}
+.empty-sub{font-size:11px;color:var(--muted);opacity:.7;}
+.statusbar{height:25px;background:var(--surface);border-top:1px solid var(--border2);
+  display:flex;align-items:center;padding:0 12px;gap:16px;flex-shrink:0;}
+.sb-item{display:flex;align-items:center;gap:4px;font-size:10px;}
+.sb-k{color:var(--muted);}
+.sb-v{font-family:'JetBrains Mono',monospace;color:var(--text);}
+.sb-v.hi{color:var(--accent);font-weight:600;}
+
+/* ── MODAL ── */
+.overlay{position:fixed;inset:0;background:rgba(50,30,30,.42);backdrop-filter:blur(5px);
+  z-index:1000;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .2s;}
+.overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--surface);border-radius:18px;border:1.5px solid var(--border);
+  padding:20px;width:500px;max-width:96vw;max-height:88vh;overflow-y:auto;
+  box-shadow:0 18px 50px rgba(0,0,0,.14);transform:scale(.96);transition:transform .2s;}
+.overlay.open .modal{transform:scale(1);}
+.modal-hd{display:flex;align-items:center;margin-bottom:14px;}
+.modal-title{font-family:'Ma Shan Zheng',serif;font-size:19px;color:var(--accent);flex:1;}
+.modal-close{background:none;border:none;font-size:17px;cursor:pointer;color:var(--muted);padding:2px;}
+
+/* Color DB entry */
+.dbentry{display:flex;align-items:center;gap:5px;margin-bottom:5px;}
+.dbentry input[type=text]{flex:1;border:1.5px solid var(--border);border-radius:7px;
+  padding:5px 7px;font-size:11px;color:var(--text);background:var(--surface);outline:none;}
+.dbentry input[type=text]:focus{border-color:var(--accent);}
+.dbentry input[type=color]{width:26px;height:26px;border:none;border-radius:6px;cursor:pointer;padding:0;}
+.dbentry .xbtn{width:20px;height:20px;border:1.5px solid var(--border);border-radius:5px;
+  background:none;color:var(--muted);cursor:pointer;font-size:11px;flex-shrink:0;}
+.dbentry .xbtn:hover{border-color:var(--red);color:var(--red);}
+
+/* iPad responsive */
+.sidebar-toggle{display:none;width:34px;height:34px;border-radius:50%;
+  background:var(--accent);color:#fff;border:none;font-size:15px;
+  align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
+.sidebar-bg{display:none;position:fixed;inset:0;z-index:190;background:rgba(0,0,0,.22);}
+@media(max-width:700px){
+  :root{--sidebar:270px;}
+  .sidebar-toggle{display:flex !important;}
+  .logotext{display:none;}
+  .sidebar{position:fixed;left:0;top:var(--header);bottom:0;z-index:200;
+    transform:translateX(-110%);transition:transform .26s;box-shadow:4px 0 20px rgba(0,0,0,.12);}
+  .sidebar.open{transform:translateX(0);}
+  .sidebar-bg.show{display:block;}
+}
+@media(max-width:900px) and (min-width:701px){
+  :root{--sidebar:256px;}
+  .sidebar-toggle{display:flex !important;}
+}
+
+/* notif */
+.notif{position:fixed;bottom:16px;right:16px;background:var(--surface);
+  border:1.5px solid var(--accent);border-radius:12px;padding:8px 15px;
+  font-size:12.5px;color:var(--text);box-shadow:0 4px 18px var(--shadow);z-index:3000;
+  transform:translateY(55px);opacity:0;transition:all .28s;pointer-events:none;max-width:320px;}
+.notif.show{transform:translateY(0);opacity:1;}
+.notif.err{border-color:var(--red);}
+
+/* MARD series badge colors */
+.series-A{color:#e84040;}.series-B{color:#e06020;}.series-C{color:#c89020;}
+.series-D{color:#60a020;}.series-E{color:#20a060;}.series-F{color:#20a0a0;}
+.series-G{color:#2060c0;}.series-H{color:#8040c0;}.series-M{color:#c040a0;}
+.series-P{color:#b07030;}.series-Q{color:#608080;}.series-R{color:#804040;}
+.series-T{color:#606060;}.series-Y{color:#b0a000;}.series-Z{color:#407050;}
+
+#paintColorInput{width:26px;height:26px;border:none;border-radius:6px;cursor:pointer;padding:0;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-spin">🌸</span>
+    <span class="logotext">拼豆工作室</span>
+  </div>
+  <button class="sidebar-toggle" id="sidebarToggle" title="侧边栏">☰</button>
+  <div class="hsep"></div>
+  <!-- Tools -->
+  <div class="hbtn on" id="toolPan" title="移动 V">✥ 移动</div>
+  <div class="hbtn" id="toolPaint" title="画笔 B">
+    🖌 <input type="color" id="paintColorInput" value="#ff7eb3" onclick="event.stopPropagation()">
+  </div>
+  <div class="hbtn" id="toolErase" title="橡皮 E">◻ 橡皮</div>
+  <div class="hbtn" id="toolPick" title="取色 I">💉 取色</div>
+  <div class="hsep"></div>
+  <div class="hbtn" id="btnUndo" title="撤销 Ctrl+Z">↩ 撤销</div>
+  <div class="hbtn" id="btnRedo" title="重做 Ctrl+Y">↪ 重做</div>
+  <div class="hsep"></div>
+  <div class="hbtn" id="btnZoomOut">－</div>
+  <div class="zbadge" id="zbadge">100%</div>
+  <div class="hbtn" id="btnZoomIn">＋</div>
+  <div class="hbtn" id="btnFit">适应</div>
+  <div class="hsep"></div>
+  <div class="hbtn" id="btnToggleNum" title="显示/隐藏色号"># 色号</div>
+  <div class="hbtn danger" id="btnDeNoise" title="去除用量极少的杂色">🧹 去杂色</div>
+  <div class="hsep"></div>
+  <div class="hbtn" onclick="openPaletteModal()">🎨 色号库</div>
+  <div class="hsep"></div>
+  <div class="hbtn pri" id="btnExportPNG">↓ PNG</div>
+  <div class="hbtn sec" id="btnExportBP">📄 导出蓝图</div>
+</header>
+
+<div class="sidebar-bg" id="sidebarBg"></div>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+
+  <!-- Upload -->
+  <div class="ss">
+    <div class="stitle">📸 上传图片</div>
+    <div class="upzone" id="upzone">
+      <div class="upzone-icon">🖼️</div>
+      <div class="upzone-text"><b>点击 / 拖拽 / 粘贴</b>PNG · JPG · WebP · GIF</div>
+      <input type="file" id="fileInput" accept="image/*" style="display:none">
+    </div>
+    <div class="thumbcard" id="thumbcard" style="display:none">
+      <img id="thumbimg" src="" alt="">
+      <div class="thumbinfo"><span id="thumbsize">—</span><span id="thumbname">—</span></div>
+      <div class="thumbchange" onclick="document.getElementById('fileInput').click()">换图</div>
+    </div>
+  </div>
+
+  <!-- Grid settings -->
+  <div class="ss">
+    <div class="stitle">📐 网格设置</div>
+    <div class="crow"><span class="clabel">宽度（列）</span><span class="cval" id="vW">48</span></div>
+    <input type="range" id="rW" min="10" max="160" value="48">
+    <div class="crow" style="margin-top:8px"><span class="clabel">颜色数量上限</span><span class="cval" id="vC">32</span></div>
+    <input type="range" id="rC" min="4" max="140" value="32">
+    <div class="togrow" style="margin-top:8px">
+      <span class="clabel">锁定比例</span><div class="tog on" id="togAspect"></div>
+    </div>
+    <div class="togrow">
+      <span class="clabel">误差扩散（提升精度）</span><div class="tog on" id="togDither"></div>
+    </div>
+  </div>
+
+  <!-- Brand -->
+  <div class="ss">
+    <div class="stitle">🎨 拼豆品牌</div>
+    <div class="chips" id="brandChips">
+      <div class="chip on" data-b="mard">MARD</div>
+      <div class="chip" data-b="perler">Perler</div>
+      <div class="chip" data-b="hama">Hama</div>
+      <div class="chip" data-b="artkal">Artkal</div>
+      <div class="chip" data-b="custom">自定义</div>
+    </div>
+    <div id="mardSubPanel" style="margin-top:7px">
+      <div class="clabel" style="margin-bottom:5px;font-size:10.5px">MARD 色号范围</div>
+      <div class="chips" id="mardRangeChips">
+        <div class="chip" data-mr="72">72色</div>
+        <div class="chip" data-mr="96">96色</div>
+        <div class="chip" data-mr="120">120色</div>
+        <div class="chip" data-mr="144">144色</div>
+        <div class="chip" data-mr="168">168色</div>
+        <div class="chip on" data-mr="221">221色</div>
+        <div class="chip" data-mr="291">全部291色</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Render -->
+  <div class="ss">
+    <div class="stitle">✨ 渲染风格</div>
+    <div class="togrow"><span class="clabel">圆形珠子</span><div class="tog on" id="togRound"></div></div>
+    <div class="togrow"><span class="clabel">显示网格</span><div class="tog on" id="togGrid"></div></div>
+    <div class="togrow"><span class="clabel">显示中心孔</span><div class="tog on" id="togHole"></div></div>
+    <div style="margin-top:6px">
+      <div class="clabel" style="margin-bottom:5px">背景</div>
+      <div class="chips" id="bgChips">
+        <div class="chip on" data-bg="pink">粉色</div>
+        <div class="chip" data-bg="light">白色</div>
+        <div class="chip" data-bg="dark">深色</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generate -->
+  <div class="ss">
+    <button class="genbtn" id="genBtn" disabled>
+      <span id="genIcon">🌸</span><span id="genTxt">生成图纸</span>
+    </button>
+    <div class="progwrap" id="progwrap"><div class="progbar" id="progbar" style="width:0"></div></div>
+  </div>
+
+  <!-- Stats -->
+  <div class="ss" id="statsPanel" style="display:none">
+    <div class="stitle">🧮 用色统计
+      <span id="statsTotalBadge" style="font-size:10px;color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0;margin-left:4px"></span>
+    </div>
+    <div class="swatch-strip" id="swatchStrip"></div>
+    <div id="statsGroups"></div>
+  </div>
+
+  <!-- Suggest -->
+  <div class="ss" id="suggestPanel" style="display:none">
+    <div class="stitle">💡 相近色</div>
+    <div id="sugList"></div>
+  </div>
+
+</aside>
+
+<div class="canvaswrap">
+  <div class="empty-state" id="emptyState">
+    <div class="eb-grid" id="ebGrid"></div>
+    <div class="empty-msg">✨ 上传图片，点击「生成图纸」</div>
+    <div class="empty-sub">开始你的拼豆创作 🌸</div>
+  </div>
+  <div class="viewport" id="viewport">
+    <div class="canvas-stage" id="stage"><canvas id="mc"></canvas></div>
+  </div>
+  <div class="statusbar">
+    <div class="sb-item"><span class="sb-k">尺寸</span><span class="sb-v hi" id="sbSize">—</span></div>
+    <div class="sb-item"><span class="sb-k">珠子</span><span class="sb-v hi" id="sbBeads">—</span></div>
+    <div class="sb-item"><span class="sb-k">颜色</span><span class="sb-v" id="sbColors">—</span></div>
+    <div class="sb-item"><span class="sb-k">坐标</span><span class="sb-v" id="sbCursor">—</span></div>
+    <div class="sb-item" style="margin-left:auto"><span class="sb-k">当前</span><span class="sb-v" id="sbColor">—</span></div>
+  </div>
+</div>
+</div>
+
+<!-- PALETTE MODAL -->
+<div class="overlay" id="paletteModal">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-title">🎨 自定义色号库</div>
+      <button class="modal-close" onclick="closePaletteModal()">✕</button>
+    </div>
+    <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px">
+      录入你拥有的珠子色号。可导入/导出 JSON 文件持久保存，也可存到 OSS 实现云同步。
+    </div>
+    <div id="dbList"></div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:10px">
+      <button class="sbtn" onclick="addDbEntry()">＋ 添加</button>
+      <button class="sbtn" onclick="importPreset('mard')">导入MARD</button>
+      <button class="sbtn" onclick="importPreset('perler')">导入Perler</button>
+      <button class="sbtn" onclick="importPreset('hama')">导入Hama</button>
+      <button class="sbtn" onclick="importPreset('artkal')">导入Artkal</button>
+      <button class="sbtn" onclick="exportDbJSON()">⬇ 导出JSON</button>
+      <button class="sbtn" onclick="document.getElementById('importDbFile').click()">⬆ 导入JSON</button>
+      <input type="file" id="importDbFile" accept=".json" style="display:none">
+      <button class="sbtn danger" onclick="clearDb()">清空</button>
+    </div>
+    <div style="margin-top:14px">
+      <button class="genbtn" onclick="saveDb()" style="font-size:13px;padding:10px">💾 保存色号库</button>
+    </div>
+  </div>
+</div>
+
+<div class="notif" id="notif"></div>
+</body>
+</html>
+<script>
+// ════════════════════════════════════════════════════════════
+// MARD PALETTE — 291 colors with series labels
+// ════════════════════════════════════════════════════════════
+// Series: A(26) B(32) C(29) D(26) E(24) F(25) G(21) H(23) M(15) P(23) Q(5) R(28) T(1) Y(5) Z(8)
+const MARD_ALL = [
+  // ── Series H (neutrals + skin) ──
+  {s:'H',n:'白色',c:'H1',h:'#FFFFFF'},{s:'H',n:'米白',c:'H2',h:'#FFF8F0'},
+  {s:'H',n:'奶油',c:'H3',h:'#FFF0DC'},{s:'H',n:'珍珠',c:'H4',h:'#F8EBE0'},
+  {s:'H',n:'亮灰',c:'H5',h:'#E8E8E8'},{s:'H',n:'浅灰',c:'H6',h:'#D0D0D0'},
+  {s:'H',n:'中灰',c:'H7',h:'#A8A8A8'},{s:'H',n:'深灰',c:'H8',h:'#707070'},
+  {s:'H',n:'炭灰',c:'H9',h:'#484848'},{s:'H',n:'黑色',c:'H10',h:'#181818'},
+  {s:'H',n:'浅肤',c:'H11',h:'#FFE8D0'},{s:'H',n:'肤色',c:'H12',h:'#F8D0B0'},
+  {s:'H',n:'深肤',c:'H13',h:'#E8B888'},{s:'H',n:'棕肤',c:'H14',h:'#D09060'},
+  {s:'H',n:'蜂蜜',c:'H15',h:'#C87840'},{s:'H',n:'桃色',c:'H16',h:'#FFD0A8'},
+  {s:'H',n:'杏色',c:'H17',h:'#FFCC90'},{s:'H',n:'米黄',c:'H18',h:'#F8E0A0'},
+  {s:'H',n:'暖白',c:'H19',h:'#FFF5EC'},{s:'H',n:'银灰',c:'H20',h:'#C0C0C0'},
+  {s:'H',n:'钢灰',c:'H21',h:'#8898A8'},{s:'H',n:'蓝灰',c:'H22',h:'#A0B0C0'},
+  {s:'H',n:'暖灰',c:'H23',h:'#C8B8B0'},
+  // ── Series M (metallics) ──
+  {s:'M',n:'金色',c:'M1',h:'#DAA520'},{s:'M',n:'古金',c:'M2',h:'#C89018'},
+  {s:'M',n:'浅金',c:'M3',h:'#EEC850'},{s:'M',n:'香槟',c:'M4',h:'#F5E0A0'},
+  {s:'M',n:'铜色',c:'M5',h:'#C09060'},{s:'M',n:'古铜',c:'M6',h:'#A07848'},
+  {s:'M',n:'银色',c:'M7',h:'#C8C8C8'},{s:'M',n:'珍珠银',c:'M8',h:'#E0E0E8'},
+  {s:'M',n:'铁灰',c:'M9',h:'#787878'},{s:'M',n:'枪黑',c:'M10',h:'#303838'},
+  {s:'M',n:'玫瑰金',c:'M11',h:'#E8A898'},{s:'M',n:'浅铜',c:'M12',h:'#D8B080'},
+  {s:'M',n:'钛银',c:'M13',h:'#A0A8B0'},{s:'M',n:'香槟金',c:'M14',h:'#EAD090'},
+  {s:'M',n:'黑金',c:'M15',h:'#282010'},
+  // ── Series P (pinks) ──
+  {s:'P',n:'浅粉',c:'P1',h:'#FFE0EC'},{s:'P',n:'粉红',c:'P2',h:'#FFC0D8'},
+  {s:'P',n:'亮粉',c:'P3',h:'#FF90BC'},{s:'P',n:'玫瑰粉',c:'P4',h:'#FF6090'},
+  {s:'P',n:'深粉',c:'P5',h:'#F04080'},{s:'P',n:'热粉',c:'P6',h:'#FF2878'},
+  {s:'P',n:'桃粉',c:'P7',h:'#FFAA88'},{s:'P',n:'浅桃',c:'P8',h:'#FFCAB0'},
+  {s:'P',n:'蜜桃',c:'P9',h:'#FFB898'},{s:'P',n:'珊瑚粉',c:'P10',h:'#FF9080'},
+  {s:'P',n:'浅玫瑰',c:'P11',h:'#FFB0C8'},{s:'P',n:'粉紫',c:'P12',h:'#F0A0E0'},
+  {s:'P',n:'兰花粉',c:'P13',h:'#E880D0'},{s:'P',n:'玫瑰红',c:'P14',h:'#E83060'},
+  {s:'P',n:'草莓',c:'P15',h:'#FF4060'},{s:'P',n:'覆盆子',c:'P16',h:'#C82848'},
+  {s:'P',n:'浅珊瑚',c:'P17',h:'#FFD0C0'},{s:'P',n:'珊瑚',c:'P18',h:'#FF9870'},
+  {s:'P',n:'胭脂',c:'P19',h:'#C82040'},{s:'P',n:'樱花',c:'P20',h:'#FFD8E8'},
+  {s:'P',n:'牡丹',c:'P21',h:'#E060A0'},{s:'P',n:'粉白',c:'P22',h:'#FFF0F5'},
+  {s:'P',n:'浅肉粉',c:'P23',h:'#FFE0D8'},
+  // ── Series A (reds-oranges) ──
+  {s:'A',n:'浅橙',c:'A1',h:'#FFD090'},{s:'A',n:'橙黄',c:'A2',h:'#FFBB55'},
+  {s:'A',n:'橙色',c:'A3',h:'#FF9020'},{s:'A',n:'深橙',c:'A4',h:'#E87010'},
+  {s:'A',n:'燃橙',c:'A5',h:'#FF5500'},{s:'A',n:'红橙',c:'A6',h:'#FF3A10'},
+  {s:'A',n:'红色',c:'A7',h:'#E02818'},{s:'A',n:'深红',c:'A8',h:'#C02010'},
+  {s:'A',n:'暗红',c:'A9',h:'#901808'},{s:'A',n:'栗色',c:'A10',h:'#802010'},
+  {s:'A',n:'砖红',c:'A11',h:'#C04030'},{s:'A',n:'赤褐',c:'A12',h:'#A83020'},
+  {s:'A',n:'锈橙',c:'A13',h:'#C05020'},{s:'A',n:'石榴',c:'A14',h:'#A82028'},
+  {s:'A',n:'酒红',c:'A15',h:'#901028'},{s:'A',n:'樱桃',c:'A16',h:'#C01838'},
+  {s:'A',n:'浅红',c:'A17',h:'#FF6655'},{s:'A',n:'西瓜红',c:'A18',h:'#FF5060'},
+  {s:'A',n:'番茄',c:'A19',h:'#FF4030'},{s:'A',n:'暖橙',c:'A20',h:'#FFB060'},
+  {s:'A',n:'杏橙',c:'A21',h:'#FFAA70'},{s:'A',n:'茶砖',c:'A22',h:'#B04828'},
+  {s:'A',n:'褪红',c:'A23',h:'#E0706A'},{s:'A',n:'浅粉红',c:'A24',h:'#FFC0B8'},
+  {s:'A',n:'瓦砖',c:'A25',h:'#D85840'},{s:'A',n:'枯橙',c:'A26',h:'#D08858'},
+  // ── Series B (yellows-greens) ──
+  {s:'B',n:'淡黄',c:'B1',h:'#FFFACC'},{s:'B',n:'奶黄',c:'B2',h:'#FFF5A0'},
+  {s:'B',n:'柠黄',c:'B3',h:'#FFE840'},{s:'B',n:'黄色',c:'B4',h:'#FFD700'},
+  {s:'B',n:'金黄',c:'B5',h:'#F0C000'},{s:'B',n:'深黄',c:'B6',h:'#D89800'},
+  {s:'B',n:'姜黄',c:'B7',h:'#C8A030'},{s:'B',n:'芥末',c:'B8',h:'#B09010'},
+  {s:'B',n:'橄榄黄',c:'B9',h:'#A09020'},{s:'B',n:'草绿',c:'B10',h:'#A0C030'},
+  {s:'B',n:'黄绿',c:'B11',h:'#88BB20'},{s:'B',n:'嫩绿',c:'B12',h:'#C8E860'},
+  {s:'B',n:'苹果绿',c:'B13',h:'#70B020'},{s:'B',n:'橄榄绿',c:'B14',h:'#607818'},
+  {s:'B',n:'军绿',c:'B15',h:'#4A6010'},{s:'B',n:'暗军绿',c:'B16',h:'#384808'},
+  {s:'B',n:'柠绿',c:'B17',h:'#D0F050'},{s:'B',n:'鲜黄',c:'B18',h:'#FFEE10'},
+  {s:'B',n:'香蕉',c:'B19',h:'#FFF080'},{s:'B',n:'浅草',c:'B20',h:'#E0EE80'},
+  {s:'B',n:'深橄榄',c:'B21',h:'#505808'},{s:'B',n:'卡其绿',c:'B22',h:'#888840'},
+  {s:'B',n:'苔绿',c:'B23',h:'#708020'},{s:'B',n:'豆黄',c:'B24',h:'#E8D060'},
+  {s:'B',n:'枯黄',c:'B25',h:'#D0B848'},{s:'B',n:'土黄',c:'B26',h:'#C0A030'},
+  {s:'B',n:'沙金',c:'B27',h:'#E0C870'},{s:'B',n:'麦色',c:'B28',h:'#E8CC88'},
+  {s:'B',n:'藤黄',c:'B29',h:'#E0A820'},{s:'B',n:'芒果',c:'B30',h:'#FFB830'},
+  {s:'B',n:'浅橄榄',c:'B31',h:'#B0B858'},{s:'B',n:'苔黄',c:'B32',h:'#909830'},
+  // ── Series C (greens) ──
+  {s:'C',n:'薄荷',c:'C1',h:'#C0F0D0'},{s:'C',n:'浅绿',c:'C2',h:'#88E0A0'},
+  {s:'C',n:'绿色',c:'C3',h:'#40C060'},{s:'C',n:'翠绿',c:'C4',h:'#20A840'},
+  {s:'C',n:'深绿',c:'C5',h:'#108030'},{s:'C',n:'墨绿',c:'C6',h:'#085820'},
+  {s:'C',n:'森林绿',c:'C7',h:'#1A6830'},{s:'C',n:'常青',c:'C8',h:'#0C4020'},
+  {s:'C',n:'青苔',c:'C9',h:'#488040'},{s:'C',n:'竹绿',c:'C10',h:'#608858'},
+  {s:'C',n:'茶绿',c:'C11',h:'#789870'},{s:'C',n:'草地',c:'C12',h:'#50A050'},
+  {s:'C',n:'园绿',c:'C13',h:'#309050'},{s:'C',n:'碧绿',c:'C14',h:'#00C878'},
+  {s:'C',n:'松绿',c:'C15',h:'#307850'},{s:'C',n:'苔藓',c:'C16',h:'#508048'},
+  {s:'C',n:'深苔',c:'C17',h:'#304828'},{s:'C',n:'鲜绿',c:'C18',h:'#20E040'},
+  {s:'C',n:'嫩芽',c:'C19',h:'#80D880'},{s:'C',n:'春绿',c:'C20',h:'#60C880'},
+  {s:'C',n:'玉绿',c:'C21',h:'#A0D8A8'},{s:'C',n:'湖绿',c:'C22',h:'#68B888'},
+  {s:'C',n:'浅苔',c:'C23',h:'#90B890'},{s:'C',n:'淡绿',c:'C24',h:'#C8E8C8'},
+  {s:'C',n:'油绿',c:'C25',h:'#286030'},{s:'C',n:'暗绿',c:'C26',h:'#204020'},
+  {s:'C',n:'石绿',c:'C27',h:'#608068'},{s:'C',n:'葱绿',c:'C28',h:'#70A858'},
+  {s:'C',n:'豌豆',c:'C29',h:'#98C878'},
+  // ── Series D (cyans-blues) ──
+  {s:'D',n:'淡青',c:'D1',h:'#C0F8F0'},{s:'D',n:'浅青',c:'D2',h:'#80E8E0'},
+  {s:'D',n:'青绿',c:'D3',h:'#38D0C0'},{s:'D',n:'青色',c:'D4',h:'#00B8B0'},
+  {s:'D',n:'深青',c:'D5',h:'#009090'},{s:'D',n:'鸭绿',c:'D6',h:'#007068'},
+  {s:'D',n:'蓝绿',c:'D7',h:'#009898'},{s:'D',n:'翡翠',c:'D8',h:'#00A880'},
+  {s:'D',n:'海绿',c:'D9',h:'#208870'},{s:'D',n:'松石',c:'D10',h:'#30A898'},
+  {s:'D',n:'冰青',c:'D11',h:'#E0F8F8'},{s:'D',n:'天青',c:'D12',h:'#B0E8F0'},
+  {s:'D',n:'浅天蓝',c:'D13',h:'#88D8F0'},{s:'D',n:'天蓝',c:'D14',h:'#60C0F0'},
+  {s:'D',n:'海蓝',c:'D15',h:'#2890C8'},{s:'D',n:'水蓝',c:'D16',h:'#40C8D8'},
+  {s:'D',n:'宝石青',c:'D17',h:'#0088A8'},{s:'D',n:'孔雀蓝',c:'D18',h:'#0078A0'},
+  {s:'D',n:'碧蓝',c:'D19',h:'#0060A8'},{s:'D',n:'冰蓝',c:'D20',h:'#A8D8F8'},
+  {s:'D',n:'粉蓝',c:'D21',h:'#C0D8F0'},{s:'D',n:'雾蓝',c:'D22',h:'#90B8D0'},
+  {s:'D',n:'钢蓝',c:'D23',h:'#4878A0'},{s:'D',n:'浅钢蓝',c:'D24',h:'#7898B8'},
+  {s:'D',n:'浅海绿',c:'D25',h:'#80C8B8'},{s:'D',n:'薄荷蓝',c:'D26',h:'#B0E0D8'},
+  // ── Series E (blues) ──
+  {s:'E',n:'矢车菊',c:'E1',h:'#4090F8'},{s:'E',n:'蓝色',c:'E2',h:'#2060E0'},
+  {s:'E',n:'中蓝',c:'E3',h:'#1848C0'},{s:'E',n:'深蓝',c:'E4',h:'#1030A0'},
+  {s:'E',n:'海军蓝',c:'E5',h:'#082070'},{s:'E',n:'藏青',c:'E6',h:'#060E50'},
+  {s:'E',n:'宝蓝',c:'E7',h:'#1040B0'},{s:'E',n:'皇室蓝',c:'E8',h:'#2858D0'},
+  {s:'E',n:'钴蓝',c:'E9',h:'#3060C8'},{s:'E',n:'牛仔蓝',c:'E10',h:'#3858A0'},
+  {s:'E',n:'浅蓝',c:'E11',h:'#90C8FF'},{s:'E',n:'天空蓝',c:'E12',h:'#60B0FF'},
+  {s:'E',n:'浅矢车菊',c:'E13',h:'#80B0F8'},{s:'E',n:'石板蓝',c:'E14',h:'#6080A8'},
+  {s:'E',n:'暗蓝',c:'E15',h:'#0820A0'},{s:'E',n:'靛蓝',c:'E16',h:'#3828A8'},
+  {s:'E',n:'午夜',c:'E17',h:'#101840'},{s:'E',n:'深海蓝',c:'E18',h:'#0830C8'},
+  {s:'E',n:'亮蓝',c:'E19',h:'#0050FF'},{s:'E',n:'电蓝',c:'E20',h:'#0040D8'},
+  {s:'E',n:'波斯蓝',c:'E21',h:'#1848A8'},{s:'E',n:'冰蓝',c:'E22',h:'#B8D8F8'},
+  {s:'E',n:'道奇蓝',c:'E23',h:'#1870E8'},{s:'E',n:'蔚蓝',c:'E24',h:'#1090D0'},
+  // ── Series F (purples) ──
+  {s:'F',n:'薰衣草',c:'F1',h:'#EAD8FF'},{s:'F',n:'淡紫',c:'F2',h:'#D0B8F8'},
+  {s:'F',n:'浅紫',c:'F3',h:'#B090F0'},{s:'F',n:'紫色',c:'F4',h:'#8858E0'},
+  {s:'F',n:'深紫',c:'F5',h:'#6030B8'},{s:'F',n:'暗紫',c:'F6',h:'#481890'},
+  {s:'F',n:'蓝紫',c:'F7',h:'#5040C8'},{s:'F',n:'蓝靛',c:'F8',h:'#3828A0'},
+  {s:'F',n:'紫罗兰',c:'F9',h:'#9860E0'},{s:'F',n:'葡萄紫',c:'F10',h:'#7040B0'},
+  {s:'F',n:'兰花紫',c:'F11',h:'#E070D8'},{s:'F',n:'洋红',c:'F12',h:'#D030C0'},
+  {s:'F',n:'品红',c:'F13',h:'#C010A8'},{s:'F',n:'深洋红',c:'F14',h:'#980088'},
+  {s:'F',n:'紫红',c:'F15',h:'#B01880'},{s:'F',n:'玫瑰紫',c:'F16',h:'#CC2090'},
+  {s:'F',n:'红紫',c:'F17',h:'#B82070'},{s:'F',n:'粉洋红',c:'F18',h:'#E060B8'},
+  {s:'F',n:'浅薰衣草',c:'F19',h:'#F0E8FF'},{s:'F',n:'丁香紫',c:'F20',h:'#D8C8F8'},
+  {s:'F',n:'浅蓝紫',c:'F21',h:'#C0B0F0'},{s:'F',n:'中紫',c:'F22',h:'#A070D0'},
+  {s:'F',n:'蜂蜜紫',c:'F23',h:'#C890E8'},{s:'F',n:'浅洋红',c:'F24',h:'#F090D8'},
+  {s:'F',n:'亮紫',c:'F25',h:'#A020E0'},
+  // ── Series G (neons) ──
+  {s:'G',n:'荧光粉',c:'G1',h:'#FF00AA'},{s:'G',n:'荧光橙',c:'G2',h:'#FF6600'},
+  {s:'G',n:'荧光黄',c:'G3',h:'#FFEE00'},{s:'G',n:'荧光绿',c:'G4',h:'#00EE44'},
+  {s:'G',n:'荧光蓝',c:'G5',h:'#00AAFF'},{s:'G',n:'荧光紫',c:'G6',h:'#AA00FF'},
+  {s:'G',n:'荧光红',c:'G7',h:'#FF0040'},{s:'G',n:'荧光青',c:'G8',h:'#00FFEE'},
+  {s:'G',n:'荧光柠',c:'G9',h:'#CCFF00'},{s:'G',n:'亮橙',c:'G10',h:'#FF8800'},
+  {s:'G',n:'亮粉',c:'G11',h:'#FF44BB'},{s:'G',n:'亮绿',c:'G12',h:'#44FF88'},
+  {s:'G',n:'亮天蓝',c:'G13',h:'#00DDFF'},{s:'G',n:'亮紫',c:'G14',h:'#CC44FF'},
+  {s:'G',n:'柠绿',c:'G15',h:'#AAFF44'},{s:'G',n:'亮黄',c:'G16',h:'#FFEE44'},
+  {s:'G',n:'亮玫红',c:'G17',h:'#FF2299'},{s:'G',n:'亮珊瑚',c:'G18',h:'#FF6655'},
+  {s:'G',n:'亮蓝绿',c:'G19',h:'#00FFCC'},{s:'G',n:'亮深紫',c:'G20',h:'#8800FF'},
+  {s:'G',n:'荧光浅蓝',c:'G21',h:'#44CCFF'},
+  // ── Series R (browns) ──
+  {s:'R',n:'浅沙',c:'R1',h:'#F5EAD0'},{s:'R',n:'沙色',c:'R2',h:'#F0D8A0'},
+  {s:'R',n:'小麦',c:'R3',h:'#EAC888'},{s:'R',n:'卡其',c:'R4',h:'#D4A870'},
+  {s:'R',n:'沙棕',c:'R5',h:'#C89060'},{s:'R',n:'浅棕',c:'R6',h:'#B87848'},
+  {s:'R',n:'棕色',c:'R7',h:'#A06030'},{s:'R',n:'深棕',c:'R8',h:'#804820'},
+  {s:'R',n:'咖啡',c:'R9',h:'#603820'},{s:'R',n:'巧克力',c:'R10',h:'#483010'},
+  {s:'R',n:'深巧',c:'R11',h:'#301808'},{s:'R',n:'赭石',c:'R12',h:'#B05828'},
+  {s:'R',n:'焦糖',c:'R13',h:'#C07830'},{s:'R',n:'赤土',c:'R14',h:'#B86040'},
+  {s:'R',n:'栗棕',c:'R15',h:'#784830'},{s:'R',n:'可可',c:'R16',h:'#604028'},
+  {s:'R',n:'黑巧',c:'R17',h:'#3C2018'},{s:'R',n:'深沙',c:'R18',h:'#D0A870'},
+  {s:'R',n:'橡木',c:'R19',h:'#D8A860'},{s:'R',n:'胡桃',c:'R20',h:'#906040'},
+  {s:'R',n:'榛子',c:'R21',h:'#A87050'},{s:'R',n:'浅卡其',c:'R22',h:'#DEC898'},
+  {s:'R',n:'驼色',c:'R23',h:'#C8A880'},{s:'R',n:'沙漠',c:'R24',h:'#E0C090'},
+  {s:'R',n:'枫木',c:'R25',h:'#C8905A'},{s:'R',n:'橡棕',c:'R26',h:'#885038'},
+  {s:'R',n:'浅橡',c:'R27',h:'#C88860'},{s:'R',n:'杏棕',c:'R28',h:'#E0B888'},
+  // ── Series Z (pastels) ──
+  {s:'Z',n:'玫瑰白',c:'Z1',h:'#FFF0F5'},{s:'Z',n:'薰衣白',c:'Z2',h:'#F5F0FF'},
+  {s:'Z',n:'天空白',c:'Z3',h:'#F0F8FF'},{s:'Z',n:'薄荷白',c:'Z4',h:'#F0FFF8'},
+  {s:'Z',n:'柠檬白',c:'Z5',h:'#FFFFF0'},{s:'Z',n:'桃白',c:'Z6',h:'#FFF5EE'},
+  {s:'Z',n:'奶蓝',c:'Z7',h:'#E0EEFF'},{s:'Z',n:'奶紫',c:'Z8',h:'#EEE0FF'},
+  // ── Series T (transparent) ──
+  {s:'T',n:'透明',c:'T1',h:'#F0F8FF'},
+  // ── Series Y (special) ──
+  {s:'Y',n:'雪白',c:'Y1',h:'#FCFCFC'},{s:'Y',n:'象牙',c:'Y2',h:'#FFFFF0'},
+  {s:'Y',n:'珠光白',c:'Y3',h:'#F8F8FF'},{s:'Y',n:'荧光白',c:'Y4',h:'#FFFFFF'},
+  {s:'Y',n:'磨砂白',c:'Y5',h:'#F4F4F2'},
+  // ── Series Q (special darks) ──
+  {s:'Q',n:'墨黑',c:'Q1',h:'#080808'},{s:'Q',n:'炭黑',c:'Q2',h:'#141414'},
+  {s:'Q',n:'暗棕',c:'Q3',h:'#1A1008'},{s:'Q',n:'暗紫黑',c:'Q4',h:'#100820'},
+  {s:'Q',n:'暗蓝黑',c:'Q5',h:'#080820'},
+];
+
+// Trim to range
+function getMardPalette(range) {
+  if (range >= 291) return MARD_ALL;
+  // Sort series by priority and return first N
+  const priority = ['H','P','A','B','C','R','D','E','F','M','G','Z','Q','T','Y'];
+  const result = [];
+  for (const s of priority) {
+    const items = MARD_ALL.filter(c => c.s === s);
+    for (const item of items) {
+      result.push(item);
+      if (result.length >= range) return result;
+    }
+  }
+  return result;
+}
+
+// Other brand palettes
+const PALETTES = {
+  perler: [
+    {n:'黑色',c:'P80',h:'#111111'},{n:'白色',c:'P01',h:'#FFFFFF'},
+    {n:'奶油',c:'P02',h:'#FFF8E7'},{n:'浅灰',c:'P12',h:'#D8D8D8'},
+    {n:'中灰',c:'P17',h:'#909090'},{n:'深灰',c:'P18',h:'#505050'},
+    {n:'红色',c:'P20',h:'#CC2200'},{n:'浅红',c:'P38',h:'#FF7766'},
+    {n:'橙色',c:'P39',h:'#FF8C00'},{n:'浅橙',c:'P79',h:'#FFB347'},
+    {n:'黄色',c:'P04',h:'#FFD700'},{n:'浅黄',c:'P19',h:'#FFFF88'},
+    {n:'绿色',c:'P10',h:'#228B22'},{n:'浅绿',c:'P11',h:'#90EE90'},
+    {n:'深绿',c:'P58',h:'#006400'},{n:'黄绿',c:'P67',h:'#32CD32'},
+    {n:'橄榄',c:'P86',h:'#808000'},{n:'青绿',c:'P53',h:'#20B2AA'},
+    {n:'青色',c:'P60',h:'#00CED1'},{n:'水蓝',c:'P28',h:'#40E0D0'},
+    {n:'薄荷',c:'P30',h:'#98FFB4'},{n:'天蓝',c:'P35',h:'#87CEEB'},
+    {n:'蓝色',c:'P33',h:'#1E5DC8'},{n:'深蓝',c:'P34',h:'#00008B'},
+    {n:'藏青',c:'P77',h:'#000080'},{n:'薰衣草',c:'P36',h:'#B8B8FF'},
+    {n:'紫色',c:'P46',h:'#8B008B'},{n:'浅紫',c:'P47',h:'#DA70D6'},
+    {n:'靛蓝',c:'P54',h:'#4B0082'},{n:'粉色',c:'P06',h:'#FF69B4'},
+    {n:'浅粉',c:'P49',h:'#FFB6C1'},{n:'玫红',c:'P62',h:'#FF1493'},
+    {n:'洋红',c:'P23',h:'#EE00EE'},{n:'棕色',c:'P83',h:'#8B4513'},
+    {n:'浅棕',c:'P84',h:'#CD853F'},{n:'黄褐',c:'P13',h:'#D2B48C'},
+    {n:'肤色',c:'P57',h:'#FFDEAD'},{n:'金色',c:'P21',h:'#DAA520'},
+    {n:'银色',c:'P25',h:'#C0C0C0'},{n:'栗色',c:'P82',h:'#800000'},
+    {n:'砖红',c:'P45',h:'#B22222'},{n:'锈红',c:'P85',h:'#B7410E'},
+    {n:'珊瑚',c:'P65',h:'#FA8072'},{n:'桃色',c:'P52',h:'#FFDAB9'},
+    {n:'米色',c:'P16',h:'#F5F0DC'},{n:'深粉',c:'P07',h:'#FF007F'},
+    {n:'杏色',c:'P43',h:'#FBCEB1'},{n:'卡其',c:'P31',h:'#C3B091'},
+    {n:'深棕',c:'P88',h:'#5C3317'},{n:'橙红',c:'P08',h:'#FF4500'},
+    {n:'丁香',c:'P50',h:'#E6E0FA'},{n:'草绿',c:'P67b',h:'#32CD32'},
+    {n:'蓝紫',c:'P56',h:'#EE82EE'},{n:'紫罗兰',c:'P46b',h:'#8B008B'},
+    {n:'湖蓝',c:'P55',h:'#20B2AA'},{n:'海蓝',c:'P34b',h:'#006994'},
+    {n:'橄榄黄',c:'P86b',h:'#9E9940'},{n:'深绿2',c:'P58b',h:'#004B00'},
+  ],
+  hama: [
+    {n:'黑色',c:'H18',h:'#111111'},{n:'白色',c:'H01',h:'#FAFAFA'},
+    {n:'奶油',c:'H02',h:'#FFF8DC'},{n:'浅灰',c:'H17',h:'#D3D3D3'},
+    {n:'灰色',c:'H70',h:'#9E9E9E'},{n:'深灰',c:'H71',h:'#555555'},
+    {n:'红色',c:'H22',h:'#CC2200'},{n:'浅红',c:'H05',h:'#FF6655'},
+    {n:'粉色',c:'H06',h:'#FF80AA'},{n:'深粉',c:'H48',h:'#E0205A'},
+    {n:'橙色',c:'H04',h:'#FF8C00'},{n:'浅橙',c:'H38',h:'#FFAA55'},
+    {n:'黄色',c:'H03',h:'#FFD600'},{n:'浅黄',c:'H43',h:'#FFFF99'},
+    {n:'绿色',c:'H10',h:'#229954'},{n:'浅绿',c:'H11',h:'#A9DFBF'},
+    {n:'深绿',c:'H28',h:'#196F3D'},{n:'青绿',c:'H31',h:'#1ABC9C'},
+    {n:'黄绿',c:'H36',h:'#90CC20'},{n:'橄榄',c:'H29',h:'#777700'},
+    {n:'蓝色',c:'H09',h:'#1A5276'},{n:'天蓝',c:'H07',h:'#7FB3D3'},
+    {n:'深蓝',c:'H08',h:'#154360'},{n:'矢车菊',c:'H33',h:'#4169E1'},
+    {n:'紫色',c:'H14',h:'#7D3C98'},{n:'浅紫',c:'H45',h:'#C39BD3'},
+    {n:'洋红',c:'H15',h:'#CC00BB'},{n:'薰衣草',c:'H46',h:'#D8B8FF'},
+    {n:'棕色',c:'H12',h:'#784212'},{n:'浅棕',c:'H26',h:'#CA6F1E'},
+    {n:'黄褐',c:'H27',h:'#D5B99B'},{n:'肤色',c:'H20',h:'#F5CBA7'},
+    {n:'栗色',c:'H19',h:'#800000'},{n:'金色',c:'H16',h:'#D4AC0D'},
+    {n:'银色',c:'H32',h:'#BDC3C7'},{n:'卡其',c:'H30',h:'#C8AA78'},
+    {n:'珊瑚',c:'H23',h:'#FF7060'},{n:'湖蓝',c:'H34',h:'#22AAA0'},
+    {n:'牛仔蓝',c:'H37',h:'#336699'},{n:'深橄榄',c:'H44',h:'#556644'},
+  ],
+  artkal: [
+    {n:'黑色',c:'C80',h:'#050505'},{n:'白色',c:'C01',h:'#FFFFFF'},
+    {n:'浅灰',c:'C12',h:'#D8D8D8'},{n:'灰色',c:'C17',h:'#7E7E7E'},
+    {n:'深灰',c:'C57',h:'#484848'},{n:'红色',c:'C20',h:'#D01010'},
+    {n:'橙红',c:'C08',h:'#FF4500'},{n:'橙色',c:'C38',h:'#FF8000'},
+    {n:'黄色',c:'C04',h:'#FFE000'},{n:'浅黄',c:'C19',h:'#FFFF80'},
+    {n:'黄绿',c:'C67',h:'#80CC00'},{n:'绿色',c:'C10',h:'#00A850'},
+    {n:'浅绿',c:'C11',h:'#88DD88'},{n:'深绿',c:'C58',h:'#005C2E'},
+    {n:'青绿',c:'C53',h:'#009080'},{n:'天蓝',c:'C35',h:'#88CCEE'},
+    {n:'蓝色',c:'C33',h:'#1050C0'},{n:'深蓝',c:'C34',h:'#003080'},
+    {n:'靛蓝',c:'C54',h:'#4010A0'},{n:'紫色',c:'C46',h:'#7010A0'},
+    {n:'浅紫',c:'C47',h:'#C070E0'},{n:'薰衣草',c:'C36',h:'#B8B0FF'},
+    {n:'粉色',c:'C06',h:'#FF60A0'},{n:'洋红',c:'C62',h:'#EE00CC'},
+    {n:'浅粉',c:'C49',h:'#FFB8CC'},{n:'棕色',c:'C83',h:'#7A3010'},
+    {n:'浅棕',c:'C84',h:'#C87840'},{n:'黄褐',c:'C13',h:'#C89060'},
+    {n:'肤色',c:'C16',h:'#F5D0A0'},{n:'桃色',c:'C52',h:'#FFCC90'},
+    {n:'金色',c:'C21',h:'#E0B800'},{n:'银色',c:'C25',h:'#B8B8C0'},
+    {n:'珊瑚',c:'C65',h:'#FA8070'},{n:'橄榄',c:'C86',h:'#787000'},
+    {n:'卡其',c:'C31',h:'#C0A870'},{n:'锈红',c:'C85',h:'#B04010'},
+  ],
+};
+
+// ════════════════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════════════════
+const S = {
+  img:null, gW:0, gH:0,
+  gridW:48, colorCount:32,
+  lockAspect:true, dither:true,
+  brand:'mard', mardRange:221,
+  roundBead:true, showGrid:true, showHole:true, showNum:false,
+  bgMode:'pink',
+  pixelData:null,   // Array<{r,g,b,matched}|null>
+  colorMap:[],      // sorted by count
+  zoom:1, panX:0, panY:0,
+  cellSize:16,
+  tool:'pan',
+  customPalette: JSON.parse(localStorage.getItem('custom_palette')||'[]'),
+};
+
+// ════════════════════════════════════════════════════════════
+// UTILS
+// ════════════════════════════════════════════════════════════
+const h2r = h => ({r:parseInt(h.slice(1,3),16),g:parseInt(h.slice(3,5),16),b:parseInt(h.slice(5,7),16)});
+const r2h = (r,g,b) => '#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const lum = ({r,g,b}) => 0.299*r+0.587*g+0.114*b;
+const cDist = (a,b) => { const dr=a.r-b.r,dg=a.g-b.g,db=a.b-b.b; return 2*dr*dr+4*dg*dg+3*db*db; };
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+
+function getActivePalette() {
+  if (S.brand === 'custom') return S.customPalette.length > 0 ? S.customPalette : getMardPalette(S.mardRange);
+  if (S.brand === 'mard') return getMardPalette(S.mardRange);
+  const p = PALETTES[S.brand] || [];
+  // normalize to {n,c,h} format
+  return p.map(x => ({n:x.n||x.name, c:x.c||x.code, h:x.h||x.hex}));
+}
+
+function nearest(r,g,b,pal) {
+  let best=pal[0], bestD=Infinity;
+  for (const c of pal) {
+    const d = cDist({r,g,b}, h2r(c.h));
+    if (d < bestD) { bestD=d; best=c; }
+  }
+  return best;
+}
+
+// ════════════════════════════════════════════════════════════
+// UPLOAD
+// ════════════════════════════════════════════════════════════
+const upzone = document.getElementById('upzone');
+upzone.addEventListener('click', () => document.getElementById('fileInput').click());
+upzone.addEventListener('dragover', e => { e.preventDefault(); upzone.classList.add('drag'); });
+upzone.addEventListener('dragleave', () => upzone.classList.remove('drag'));
+upzone.addEventListener('drop', e => { e.preventDefault(); upzone.classList.remove('drag'); if(e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]); });
+document.getElementById('fileInput').addEventListener('change', e => { if(e.target.files[0]) loadFile(e.target.files[0]); });
+// Paste from clipboard
+document.addEventListener('paste', e => {
+  const item = Array.from(e.clipboardData.items).find(i => i.type.startsWith('image'));
+  if (item) loadFile(item.getAsFile());
+});
+
+function loadFile(file) {
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    S.img = img;
+    document.getElementById('thumbimg').src = url;
+    document.getElementById('thumbsize').textContent = `${img.naturalWidth}×${img.naturalHeight}`;
+    document.getElementById('thumbname').textContent = file.name.slice(0,16);
+    document.getElementById('thumbcard').style.display = 'block';
+    document.getElementById('upzone').style.display = 'none';
+    document.getElementById('genBtn').disabled = false;
+  };
+  img.onerror = () => notify('图片加载失败', true);
+  img.src = url;
+}
+
+// ════════════════════════════════════════════════════════════
+// CONTROLS
+// ════════════════════════════════════════════════════════════
+function rng(id, key, vid) {
+  const el = document.getElementById(id);
+  const pct = () => { const p=(el.value-el.min)/(el.max-el.min)*100; el.style.setProperty('--pct',p+'%'); };
+  el.addEventListener('input', () => { S[key]=+el.value; if(vid) document.getElementById(vid).textContent=S[key]; pct(); });
+  pct();
+}
+rng('rW','gridW','vW'); rng('rC','colorCount','vC');
+
+function tog(id, key, cb) {
+  document.getElementById(id).addEventListener('click', function() {
+    S[key]=!S[key]; this.classList.toggle('on',S[key]); if(cb) cb();
+  });
+}
+tog('togAspect','lockAspect');
+tog('togDither','dither');
+tog('togRound','roundBead',rerender);
+tog('togGrid','showGrid',rerender);
+tog('togHole','showHole',rerender);
+
+// Brand chips
+document.getElementById('brandChips').addEventListener('click', e => {
+  const chip = e.target.closest('[data-b]'); if(!chip) return;
+  document.querySelectorAll('[data-b]').forEach(c=>c.classList.remove('on'));
+  chip.classList.add('on'); S.brand = chip.dataset.b;
+  document.getElementById('mardSubPanel').style.display = S.brand==='mard'?'block':'none';
+});
+
+// MARD range chips
+document.getElementById('mardRangeChips').addEventListener('click', e => {
+  const chip = e.target.closest('[data-mr]'); if(!chip) return;
+  document.querySelectorAll('[data-mr]').forEach(c=>c.classList.remove('on'));
+  chip.classList.add('on'); S.mardRange = +chip.dataset.mr;
+});
+
+// BG chips
+document.getElementById('bgChips').addEventListener('click', e => {
+  const chip = e.target.closest('[data-bg]'); if(!chip) return;
+  document.querySelectorAll('[data-bg]').forEach(c=>c.classList.remove('on'));
+  chip.classList.add('on'); S.bgMode = chip.dataset.bg; rerender();
+});
+
+// Toggle color number (header)
+document.getElementById('btnToggleNum').addEventListener('click', () => {
+  S.showNum = !S.showNum;
+  document.getElementById('btnToggleNum').classList.toggle('on', S.showNum);
+  rerender();
+});
+
+function rerender() { if(S.pixelData) renderCanvas(); }
+
+// ════════════════════════════════════════════════════════════
+// GENERATION with Floyd-Steinberg dithering
+// ════════════════════════════════════════════════════════════
+document.getElementById('genBtn').addEventListener('click', generate);
+
+async function generate() {
+  if(!S.img) return;
+  const btn = document.getElementById('genBtn');
+  btn.disabled = true;
+  document.getElementById('genTxt').textContent = '生成中…';
+  document.getElementById('genIcon').textContent = '⏳';
+  document.getElementById('progwrap').style.display = 'block';
+  setP(5); await sleep(20);
+
+  const gw = S.gridW;
+  const aspect = S.img.naturalHeight / S.img.naturalWidth;
+  const gh = S.lockAspect ? Math.round(gw*aspect) : (S.gH||Math.round(gw*aspect));
+  S.gW=gw; S.gH=gh;
+
+  // Downsample to grid
+  const off = document.createElement('canvas');
+  off.width=gw; off.height=gh;
+  const octx = off.getContext('2d', {willReadFrequently:true});
+  octx.imageSmoothingEnabled=true; octx.imageSmoothingQuality='high';
+  octx.drawImage(S.img, 0, 0, gw, gh);
+  const raw = octx.getImageData(0,0,gw,gh);
+  const data = raw.data; // Uint8ClampedArray
+
+  setP(30); await sleep(10);
+
+  const pal = getActivePalette();
+  // Working buffer as floats for dithering
+  const buf = new Float32Array(gw*gh*3);
+  for (let i=0; i<gw*gh; i++) {
+    buf[i*3]   = data[i*4];
+    buf[i*3+1] = data[i*4+1];
+    buf[i*3+2] = data[i*4+2];
+  }
+
+  const result = new Array(gw*gh).fill(null);
+  const colorCounts = {};
+
+  for (let y=0; y<gh; y++) {
+    for (let x=0; x<gw; x++) {
+      const idx = y*gw+x;
+      if (data[idx*4+3] < 20) { result[idx]=null; continue; }
+      const r = Math.max(0,Math.min(255,Math.round(buf[idx*3])));
+      const g = Math.max(0,Math.min(255,Math.round(buf[idx*3+1])));
+      const b = Math.max(0,Math.min(255,Math.round(buf[idx*3+2])));
+      const matched = nearest(r,g,b,pal);
+      result[idx] = {r,g,b,matched};
+      if (!colorCounts[matched.h]) colorCounts[matched.h]={matched,count:0};
+      colorCounts[matched.h].count++;
+
+      // Floyd-Steinberg error diffusion
+      if (S.dither) {
+        const mr=h2r(matched.h);
+        const er=r-mr.r, eg=g-mr.g, eb=b-mr.b;
+        const spread = [[1,0,7/16],[-1,1,3/16],[0,1,5/16],[1,1,1/16]];
+        for (const [dx,dy,w] of spread) {
+          const nx=x+dx, ny=y+dy;
+          if(nx>=0&&nx<gw&&ny>=0&&ny<gh){
+            const ni=(ny*gw+nx)*3;
+            buf[ni]   += er*w;
+            buf[ni+1] += eg*w;
+            buf[ni+2] += eb*w;
+          }
+        }
+      }
+    }
+    if (y%20===0) { setP(30+Math.round(y/gh*40)); await sleep(0); }
+  }
+
+  setP(75); await sleep(10);
+
+  // Limit colors
+  let colorMap = Object.values(colorCounts).sort((a,b)=>b.count-a.count);
+  if (colorMap.length > S.colorCount) {
+    colorMap = colorMap.slice(0, S.colorCount);
+    const allowed = new Set(colorMap.map(c=>c.matched.h));
+    for (let i=0; i<result.length; i++) {
+      if(!result[i]) continue;
+      if(!allowed.has(result[i].matched.h)) {
+        let best=colorMap[0].matched, bestD=Infinity;
+        for (const {matched} of colorMap) {
+          const d = cDist(h2r(matched.h), result[i]);
+          if(d<bestD){bestD=d;best=matched;}
+        }
+        result[i].matched=best; colorCounts[best.h] && colorCounts[best.h].count++;
+      }
+    }
+    // Recount
+    const recnt={};
+    for(const px of result){if(!px)continue;const h=px.matched.h;recnt[h]=(recnt[h]||0)+1;}
+    colorMap.forEach(c=>{c.count=recnt[c.matched.h]||0;});
+    colorMap.sort((a,b)=>b.count-a.count);
+  }
+
+  S.pixelData=result; S.colorMap=colorMap;
+  undoBuf=[]; redoBuf=[];
+
+  setP(90); await sleep(10);
+  renderCanvas(); updateStats();
+  setP(100); await sleep(100);
+  document.getElementById('progwrap').style.display='none';
+  btn.disabled=false;
+  document.getElementById('genTxt').textContent='重新生成';
+  document.getElementById('genIcon').textContent='✨';
+  document.getElementById('emptyState').style.display='none';
+  fitToView();
+  notify(`🌸 生成完成！${gw}×${gh} 格，${(gw*gh).toLocaleString()} 颗，${colorMap.length} 色`);
+}
+
+function setP(v){document.getElementById('progbar').style.width=v+'%';}
+
+// ════════════════════════════════════════════════════════════
+// RENDER
+// ════════════════════════════════════════════════════════════
+function bgColor(){if(S.bgMode==='pink')return'#fff4f8';if(S.bgMode==='light')return'#fff';return'#1a1820';}
+
+function renderCanvas() {
+  const canvas = document.getElementById('mc');
+  const gw=S.gW, gh=S.gH, cs=S.cellSize;
+  canvas.width=gw*cs; canvas.height=gh*cs;
+  const ctx = canvas.getContext('2d', {willReadFrequently:true});
+  ctx.fillStyle=bgColor(); ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  for(let y=0;y<gh;y++){for(let x=0;x<gw;x++){
+    const px=S.pixelData[y*gw+x]; if(!px)continue;
+    const cx=x*cs,cy=y*cs,rgb=h2r(px.matched.h);
+    drawBead(ctx,cx,cy,cs,px.matched.h,rgb);
+    if(S.showNum&&cs>=14){
+      const idx=S.colorMap.findIndex(c=>c.matched.h===px.matched.h)+1;
+      ctx.fillStyle=lum(rgb)>140?'rgba(0,0,0,.7)':'rgba(255,255,255,.9)';
+      ctx.font=`bold ${Math.floor(cs*.3)}px "JetBrains Mono",monospace`;
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText(idx,cx+cs/2,cy+cs/2);
+    }
+  }}
+  if(S.showGrid)drawGrid(ctx,gw,gh,cs);
+  applyTransform();
+  document.getElementById('sbSize').textContent=`${gw}×${gh}`;
+  document.getElementById('sbBeads').textContent=(gw*gh).toLocaleString();
+  document.getElementById('sbColors').textContent=S.colorMap.length;
+}
+
+function drawBead(ctx,cx,cy,cs,hex,rgb){
+  if(S.roundBead){
+    const pad=cs*.09,r=cs/2-pad,bcx=cx+cs/2,bcy=cy+cs/2;
+    ctx.fillStyle='rgba(0,0,0,.16)';
+    ctx.beginPath();ctx.arc(bcx+.7,bcy+.7,r,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=hex;
+    ctx.beginPath();ctx.arc(bcx,bcy,r,0,Math.PI*2);ctx.fill();
+    const g=ctx.createRadialGradient(bcx-r*.3,bcy-r*.35,0,bcx,bcy,r);
+    g.addColorStop(0,'rgba(255,255,255,.4)');
+    g.addColorStop(.45,'rgba(255,255,255,.07)');
+    g.addColorStop(1,'rgba(0,0,0,.1)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(bcx,bcy,r,0,Math.PI*2);ctx.fill();
+    if(S.showHole){
+      ctx.fillStyle=`rgba(${Math.max(0,rgb.r-55)},${Math.max(0,rgb.g-55)},${Math.max(0,rgb.b-55)},.65)`;
+      ctx.beginPath();ctx.arc(bcx,bcy,r*.15,0,Math.PI*2);ctx.fill();
+    }
+  }else{
+    ctx.fillStyle=hex; ctx.fillRect(cx+1,cy+1,cs-2,cs-2);
+    ctx.strokeStyle=`rgba(${Math.max(0,rgb.r-25)},${Math.max(0,rgb.g-25)},${Math.max(0,rgb.b-25)},.35)`;
+    ctx.lineWidth=.5; ctx.strokeRect(cx+1.5,cy+1.5,cs-3,cs-3);
+  }
+}
+
+function drawGrid(ctx,gw,gh,cs){
+  const dark=S.bgMode==='dark';
+  ctx.strokeStyle=dark?'rgba(255,255,255,.04)':'rgba(0,0,0,.05)'; ctx.lineWidth=.5;
+  for(let x=0;x<=gw;x++){ctx.beginPath();ctx.moveTo(x*cs,0);ctx.lineTo(x*cs,gh*cs);ctx.stroke();}
+  for(let y=0;y<=gh;y++){ctx.beginPath();ctx.moveTo(0,y*cs);ctx.lineTo(gw*cs,y*cs);ctx.stroke();}
+  ctx.strokeStyle=dark?'rgba(255,255,255,.15)':'rgba(255,126,179,.28)'; ctx.lineWidth=1;
+  for(let x=0;x<=gw;x+=10){ctx.beginPath();ctx.moveTo(x*cs,0);ctx.lineTo(x*cs,gh*cs);ctx.stroke();}
+  for(let y=0;y<=gh;y+=10){ctx.beginPath();ctx.moveTo(0,y*cs);ctx.lineTo(gw*cs,y*cs);ctx.stroke();}
+}
+
+// ════════════════════════════════════════════════════════════
+// STATS — grouped by series
+// ════════════════════════════════════════════════════════════
+function updateStats() {
+  if(!S.pixelData) return;
+  // Recount from current pixelData
+  const cnt={};
+  for(const px of S.pixelData){if(!px)continue;const h=px.matched.h;cnt[h]=(cnt[h]||{matched:px.matched,count:0});cnt[h].count++;}
+  S.colorMap=Object.values(cnt).sort((a,b)=>b.count-a.count);
+
+  const total=S.colorMap.reduce((s,c)=>s+c.count,0);
+  document.getElementById('statsPanel').style.display='block';
+  document.getElementById('statsTotalBadge').textContent=`共${total.toLocaleString()}颗 · ${S.colorMap.length}色`;
+
+  // Swatch strip
+  const strip=document.getElementById('swatchStrip');
+  strip.innerHTML='';
+  S.colorMap.forEach((c,i)=>{
+    const sw=document.createElement('div'); sw.className='sw';
+    sw.style.background=c.matched.h;
+    sw.innerHTML=`<div class="sw-tip">${c.matched.n}<br>${c.matched.c}<br>${c.matched.h}<br>${c.count}颗</div>`;
+    sw.addEventListener('click',()=>{document.getElementById('paintColorInput').value=c.matched.h;setTool('paint');showSug(c.matched);notify('🎨 '+c.matched.n);});
+    strip.appendChild(sw);
+  });
+
+  // Group by series
+  const groups={};
+  S.colorMap.forEach(c=>{
+    const s = c.matched.s || '_'; // MARD has .s, others don't
+    if(!groups[s]) groups[s]={series:s,items:[]};
+    groups[s].items.push(c);
+  });
+
+  const gc=document.getElementById('statsGroups'); gc.innerHTML='';
+  // Sort groups — MARD series first alphabetically, then others
+  const sortedKeys=Object.keys(groups).sort((a,b)=>a.localeCompare(b));
+  const isOpen={};
+  sortedKeys.forEach(key=>{
+    const grp=groups[key];
+    const grpTotal=grp.items.reduce((s,c)=>s+c.count,0);
+    const seriesName = key==='_' ? S.brand.toUpperCase() : `系列 ${key}`;
+
+    const wrap=document.createElement('div'); wrap.className='stats-brand-group';
+    const hd=document.createElement('div'); hd.className='sbg-header';
+    const arrow=document.createElement('span'); arrow.className='sbg-arrow'; arrow.textContent='▶';
+    const name=document.createElement('span'); name.className=`sbg-name series-${key}`; name.textContent=seriesName;
+    const badge=document.createElement('span'); badge.className='sbg-badge'; badge.textContent=grp.items.length+'色';
+    const used=document.createElement('span'); used.className='sbg-used'; used.textContent=grpTotal.toLocaleString()+'颗';
+    hd.append(arrow,name,badge,used);
+
+    const body=document.createElement('div'); body.className='sbg-items';
+    grp.items.forEach(c=>{
+      const row=document.createElement('div'); row.className='crow-color';
+      const pct=Math.round(c.count/total*100);
+      row.innerHTML=`<div class="cc-dot" style="background:${c.matched.h}"></div><div class="cc-name">${c.matched.n}</div><div class="cc-code">${c.matched.c}</div><div class="cc-count">${c.count}</div>`;
+      row.addEventListener('click',()=>{document.getElementById('paintColorInput').value=c.matched.h;setTool('paint');showSug(c.matched);});
+      body.appendChild(row);
+    });
+
+    hd.addEventListener('click',()=>{
+      isOpen[key]=!isOpen[key];
+      arrow.classList.toggle('open',isOpen[key]);
+      body.classList.toggle('open',isOpen[key]);
+    });
+    wrap.append(hd,body);
+    gc.appendChild(wrap);
+  });
+}
+
+// ════════════════════════════════════════════════════════════
+// VIEWPORT — pan/zoom/touch
+// ════════════════════════════════════════════════════════════
+function applyTransform(){
+  const stage=document.getElementById('stage');
+  stage.style.transform=`translate(${S.panX}px,${S.panY}px) scale(${S.zoom})`;
+  stage.style.transformOrigin='0 0';
+  document.getElementById('zbadge').textContent=Math.round(S.zoom*100)+'%';
+}
+function fitToView(){
+  const vp=document.getElementById('viewport');
+  const c=document.getElementById('mc');
+  if(!c.width) return;
+  const zx=(vp.clientWidth-50)/c.width, zy=(vp.clientHeight-50)/c.height;
+  S.zoom=Math.min(zx,zy,3);
+  S.panX=(vp.clientWidth-c.width*S.zoom)/2;
+  S.panY=(vp.clientHeight-c.height*S.zoom)/2;
+  applyTransform();
+}
+
+const vp=document.getElementById('viewport');
+
+// Mouse
+let drag=false,dsx=0,dsy=0,dpx=0,dpy=0;
+vp.addEventListener('mousedown',e=>{
+  if(S.tool==='pan'){drag=true;dsx=e.clientX;dsy=e.clientY;dpx=S.panX;dpy=S.panY;vp.classList.add('grabbing');e.preventDefault();}
+  if(S.tool==='paint'||S.tool==='erase'){isPaint=true;doPaint(e.clientX,e.clientY);}
+  if(S.tool==='pick'){isPaint=true;doPick(e.clientX,e.clientY);}
+});
+document.addEventListener('mousemove',e=>{
+  if(drag&&S.tool==='pan'){S.panX=dpx+(e.clientX-dsx);S.panY=dpy+(e.clientY-dsy);applyTransform();}
+  if((S.tool==='paint'||S.tool==='erase')&&isPaint) doPaint(e.clientX,e.clientY);
+  if(S.tool==='pick'&&isPaint) doPick(e.clientX,e.clientY);
+  updateCursorInfo(e.clientX,e.clientY);
+});
+document.addEventListener('mouseup',()=>{drag=false;isPaint=false;lastCell=null;vp.classList.remove('grabbing');});
+
+// Touch (iPad)
+let lPinch=0,tpsx=0,tpsy=0,tppx=0,tppy=0;
+vp.addEventListener('touchstart',e=>{
+  e.preventDefault();
+  const ts=Array.from(e.touches);
+  if(ts.length===1){
+    const t=ts[0];
+    if(S.tool==='pan'){tpsx=t.clientX;tpsy=t.clientY;tppx=S.panX;tppy=S.panY;}
+    else if(S.tool==='paint'||S.tool==='erase'){isPaint=true;doPaint(t.clientX,t.clientY);}
+    else if(S.tool==='pick'){isPaint=true;doPick(t.clientX,t.clientY);}
+  } else if(ts.length===2){
+    lPinch=Math.hypot(ts[0].clientX-ts[1].clientX,ts[0].clientY-ts[1].clientY);
+  }
+},{passive:false});
+
+vp.addEventListener('touchmove',e=>{
+  e.preventDefault();
+  const ts=Array.from(e.touches);
+  if(ts.length===1){
+    const t=ts[0];
+    if(S.tool==='pan'){S.panX=tppx+(t.clientX-tpsx);S.panY=tppy+(t.clientY-tpsy);applyTransform();}
+    else if((S.tool==='paint'||S.tool==='erase')&&isPaint) doPaint(t.clientX,t.clientY);
+  } else if(ts.length===2){
+    const nd=Math.hypot(ts[0].clientX-ts[1].clientX,ts[0].clientY-ts[1].clientY);
+    const f=nd/lPinch;
+    const rect=vp.getBoundingClientRect();
+    const cx=(ts[0].clientX+ts[1].clientX)/2-rect.left;
+    const cy=(ts[0].clientY+ts[1].clientY)/2-rect.top;
+    const nz=Math.max(.05,Math.min(10,S.zoom*f));
+    S.panX=cx-(cx-S.panX)*(nz/S.zoom); S.panY=cy-(cy-S.panY)*(nz/S.zoom); S.zoom=nz;
+    applyTransform(); lPinch=nd;
+  }
+},{passive:false});
+vp.addEventListener('touchend',e=>{e.preventDefault();if(!e.touches.length){isPaint=false;lastCell=null;}},{passive:false});
+
+vp.addEventListener('wheel',e=>{
+  e.preventDefault();
+  const f=e.deltaY<0?1.12:1/1.12;
+  const rect=vp.getBoundingClientRect();
+  const mx=e.clientX-rect.left, my=e.clientY-rect.top;
+  const nz=Math.max(.05,Math.min(10,S.zoom*f));
+  S.panX=mx-(mx-S.panX)*(nz/S.zoom); S.panY=my-(my-S.panY)*(nz/S.zoom); S.zoom=nz;
+  applyTransform();
+},{passive:false});
+
+document.getElementById('btnZoomIn').addEventListener('click',()=>{
+  const cx=vp.clientWidth/2,cy=vp.clientHeight/2;
+  const nz=Math.min(S.zoom*1.25,10);
+  S.panX=cx-(cx-S.panX)*(nz/S.zoom); S.panY=cy-(cy-S.panY)*(nz/S.zoom); S.zoom=nz; applyTransform();
+});
+document.getElementById('btnZoomOut').addEventListener('click',()=>{
+  const cx=vp.clientWidth/2,cy=vp.clientHeight/2;
+  const nz=Math.max(S.zoom/1.25,.05);
+  S.panX=cx-(cx-S.panX)*(nz/S.zoom); S.panY=cy-(cy-S.panY)*(nz/S.zoom); S.zoom=nz; applyTransform();
+});
+document.getElementById('btnFit').addEventListener('click',fitToView);
+
+// ════════════════════════════════════════════════════════════
+// PAINT / ERASE / PICK
+// ════════════════════════════════════════════════════════════
+let isPaint=false, lastCell=null;
+
+function vpXY(cx,cy){
+  const rect=vp.getBoundingClientRect();
+  return{x:Math.floor((cx-rect.left-S.panX)/S.zoom/S.cellSize),
+         y:Math.floor((cy-rect.top-S.panY)/S.zoom/S.cellSize)};
+}
+
+function doPaint(cx,cy){
+  if(!S.pixelData)return;
+  const {x,y}=vpXY(cx,cy); const key=`${x},${y}`;
+  if(key===lastCell)return; lastCell=key;
+  if(x<0||x>=S.gW||y<0||y>=S.gH)return;
+  const idx=y*S.gW+x;
+  pushUndo(idx,S.pixelData[idx]);
+  if(S.tool==='erase'){S.pixelData[idx]=null;}
+  else{
+    const rgb=h2r(document.getElementById('paintColorInput').value);
+    const matched=nearest(rgb.r,rgb.g,rgb.b,getActivePalette());
+    S.pixelData[idx]={...rgb,matched};
+    showSug(matched);
+  }
+  renderCanvas(); updateStats();
+}
+
+function doPick(cx,cy){
+  if(!S.pixelData)return;
+  const {x,y}=vpXY(cx,cy);
+  if(x<0||x>=S.gW||y<0||y>=S.gH)return;
+  const px=S.pixelData[y*S.gW+x]; if(!px)return;
+  document.getElementById('paintColorInput').value=px.matched.h;
+  showSug(px.matched); notify('💉 '+px.matched.n+' '+px.matched.c); setTool('paint');
+}
+
+function updateCursorInfo(cx,cy){
+  if(!S.pixelData)return;
+  const {x,y}=vpXY(cx,cy);
+  if(x<0||x>=S.gW||y<0||y>=S.gH){document.getElementById('sbCursor').textContent='—';return;}
+  document.getElementById('sbCursor').textContent=`(${x},${y})`;
+  const px=S.pixelData[y*S.gW+x];
+  document.getElementById('sbColor').textContent=px?`${px.matched.n} ${px.matched.c}`:'空';
+}
+
+// ════════════════════════════════════════════════════════════
+// UNDO / REDO — proper two-stack system
+// ════════════════════════════════════════════════════════════
+let undoBuf=[], redoBuf=[];
+
+function pushUndo(idx,oldVal){
+  undoBuf.push({idx,v:oldVal?{...oldVal,matched:{...oldVal.matched}}:null});
+  if(undoBuf.length>400) undoBuf.shift();
+  redoBuf=[]; // clear redo on new action
+}
+
+document.getElementById('btnUndo').addEventListener('click',doUndo);
+document.getElementById('btnRedo').addEventListener('click',doRedo);
+
+document.addEventListener('keydown',e=>{
+  const mod=e.ctrlKey||e.metaKey;
+  if(mod&&e.key==='z'){e.preventDefault();doUndo();return;}
+  if(mod&&(e.key==='y'||(e.shiftKey&&e.key==='Z'))){e.preventDefault();doRedo();return;}
+  if(!mod){
+    if(e.key==='v'||e.key==='V')setTool('pan');
+    if(e.key==='b'||e.key==='B')setTool('paint');
+    if(e.key==='e'||e.key==='E')setTool('erase');
+    if(e.key==='i'||e.key==='I')setTool('pick');
+  }
+});
+
+function doUndo(){
+  if(!undoBuf.length){notify('没有可撤销操作');return;}
+  const {idx,v}=undoBuf.pop();
+  redoBuf.push({idx,v:S.pixelData[idx]?{...S.pixelData[idx],matched:{...S.pixelData[idx].matched}}:null});
+  S.pixelData[idx]=v; renderCanvas(); updateStats();
+}
+function doRedo(){
+  if(!redoBuf.length){notify('没有可重做操作');return;}
+  const {idx,v}=redoBuf.pop();
+  undoBuf.push({idx,v:S.pixelData[idx]?{...S.pixelData[idx],matched:{...S.pixelData[idx].matched}}:null});
+  S.pixelData[idx]=v; renderCanvas(); updateStats();
+}
+
+// ════════════════════════════════════════════════════════════
+// TOOLS
+// ════════════════════════════════════════════════════════════
+function setTool(t){
+  S.tool=t;
+  ['toolPan','toolPaint','toolErase','toolPick'].forEach(id=>document.getElementById(id).classList.remove('on'));
+  const map={pan:'toolPan',paint:'toolPaint',erase:'toolErase',pick:'toolPick'};
+  document.getElementById(map[t]).classList.add('on');
+  vp.className='viewport';
+  if(t==='paint')vp.classList.add('tool-paint');
+  if(t==='erase')vp.classList.add('tool-erase');
+  if(t==='pick')vp.classList.add('tool-pick');
+  document.getElementById('suggestPanel').style.display=(t==='paint')?'block':'none';
+}
+['toolPan','toolPaint','toolErase','toolPick'].forEach(id=>{
+  document.getElementById(id).addEventListener('click',e=>{
+    if(e.target.tagName==='INPUT')return;
+    const m={toolPan:'pan',toolPaint:'paint',toolErase:'erase',toolPick:'pick'};
+    setTool(m[id]);
+  });
+});
+document.getElementById('paintColorInput').addEventListener('input',e=>{
+  const rgb=h2r(e.target.value);
+  showSug(nearest(rgb.r,rgb.g,rgb.b,getActivePalette()));
+});
+
+// ════════════════════════════════════════════════════════════
+// SUGGESTIONS
+// ════════════════════════════════════════════════════════════
+function showSug(cur){
+  const pal=getActivePalette();
+  const rgb=h2r(cur.h);
+  const sorted=pal.filter(c=>c.h!==cur.h).map(c=>({c,d:cDist(rgb,h2r(c.h))})).sort((a,b)=>a.d-b.d).slice(0,5);
+  const el=document.getElementById('sugList'); el.innerHTML='';
+  sorted.forEach(({c,d})=>{
+    const sim=Math.max(0,Math.round(100-Math.sqrt(d)/50));
+    const row=document.createElement('div'); row.className='sugitem';
+    row.innerHTML=`<div class="sug-dot" style="background:${c.h}"></div><div class="sug-info"><div class="sug-name">${c.n}</div><div class="sug-sub">${c.c} · ${c.h}</div></div><div class="sug-pct">${sim}%</div>`;
+    row.addEventListener('click',()=>{document.getElementById('paintColorInput').value=c.h;showSug(c);notify('🎨 '+c.n);});
+    el.appendChild(row);
+  });
+}
+
+// ════════════════════════════════════════════════════════════
+// DE-NOISE — remove colors used fewer than threshold times
+// ════════════════════════════════════════════════════════════
+document.getElementById('btnDeNoise').addEventListener('click',deNoise);
+function deNoise(){
+  if(!S.pixelData){notify('请先生成图纸',true);return;}
+  // Find threshold = colors with count ≤ 1% of total or ≤ 3, whichever is smaller
+  const total=S.pixelData.filter(Boolean).length;
+  const threshold=Math.max(1,Math.min(5,Math.floor(total*0.002)));
+  const rare=new Set(S.colorMap.filter(c=>c.count<=threshold).map(c=>c.matched.h));
+  if(!rare.size){notify('没有可去除的杂色');return;}
+  const allowedMap=S.colorMap.filter(c=>!rare.has(c.matched.h));
+  if(!allowedMap.length){notify('去除后无颜色剩余，已跳过',true);return;}
+  let removed=0;
+  for(let i=0;i<S.pixelData.length;i++){
+    const px=S.pixelData[i]; if(!px)continue;
+    if(rare.has(px.matched.h)){
+      let best=allowedMap[0].matched,bestD=Infinity;
+      for(const {matched} of allowedMap){const d=cDist(h2r(matched.h),px);if(d<bestD){bestD=d;best=matched;}}
+      S.pixelData[i]={...px,matched:best}; removed++;
+    }
+  }
+  renderCanvas(); updateStats();
+  notify(`🧹 已去除 ${rare.size} 种杂色，替换 ${removed} 颗珠子`);
+}
+
+// ════════════════════════════════════════════════════════════
+// EXPORT PNG — safe, no DOM mutation
+// ════════════════════════════════════════════════════════════
+document.getElementById('btnExportPNG').addEventListener('click',()=>{
+  if(!S.pixelData){notify('请先生成图纸',true);return;}
+  // Export the current canvas directly (no re-render, no DOM changes)
+  const canvas=document.getElementById('mc');
+  try {
+    const a=document.createElement('a');
+    a.download='pixel-beads.png';
+    a.href=canvas.toDataURL('image/png');
+    a.click();
+    notify('✅ PNG 已导出');
+  } catch(e) { notify('导出失败: '+e.message,true); }
+});
+
+// ════════════════════════════════════════════════════════════
+// EXPORT BLUEPRINT — fully offscreen, NEVER touches main canvas
+// ════════════════════════════════════════════════════════════
+document.getElementById('btnExportBP').addEventListener('click',()=>{
+  if(!S.pixelData){notify('请先生成图纸',true);return;}
+  notify('📄 蓝图渲染中，请稍候…');
+  // Use setTimeout to not block UI, and run entirely offscreen
+  setTimeout(exportBlueprint, 80);
+});
+
+function exportBlueprint() {
+  // Snapshot state — completely isolated from main canvas
+  const gw=S.gW, gh=S.gH;
+  const pixSnap = S.pixelData.map(px=>px?{...px,matched:{...px.matched}}:null);
+  const colorMapSnap = S.colorMap.map(c=>({...c,matched:{...c.matched}}));
+
+  const CS = 56;           // blueprint cell size — large, legible
+  const RW = 52;           // ruler width left
+  const RH = 38;           // ruler height top
+  const HDR = 88;          // header height
+  const PAD = 20;          // outer padding
+  const LEG_COLS = 4;
+  const LEG_RH = 38;
+  const LEG_CW = 260;
+
+  const GRID_W = gw * CS;
+  const GRID_H = gh * CS;
+  const legRows = Math.ceil(colorMapSnap.length / LEG_COLS);
+  const LEG_H = legRows * LEG_RH + 70;
+
+  const W = PAD + RW + GRID_W + PAD;
+  const H = HDR + RH + GRID_H + 24 + LEG_H + 24;
+
+  // Create completely NEW offscreen canvas
+  const bp = document.createElement('canvas');
+  bp.width = W; bp.height = H;
+  const ctx = bp.getContext('2d');
+
+  // Background
+  ctx.fillStyle='#17101e'; ctx.fillRect(0,0,W,H);
+  // Subtle dots bg
+  ctx.fillStyle='rgba(255,126,179,.025)';
+  for(let x=0;x<W;x+=32)for(let y=0;y<H;y+=32) ctx.fillRect(x,y,16,16);
+
+  // Top accent bar
+  const grad=ctx.createLinearGradient(0,0,W,0);
+  grad.addColorStop(0,'#ff7eb3'); grad.addColorStop(.5,'#ffb347'); grad.addColorStop(1,'#7ec8e3');
+  ctx.fillStyle=grad; ctx.fillRect(0,0,W,4);
+
+  // Header
+  ctx.fillStyle='#ff7eb3';
+  ctx.font='bold 24px Arial,sans-serif';
+  ctx.textAlign='left'; ctx.textBaseline='top';
+  ctx.fillText('🌸 拼豆蓝图', PAD, 12);
+
+  ctx.fillStyle='#a090b8';
+  ctx.font='13px "Courier New",monospace';
+  ctx.fillText(`${gw}×${gh}格  ·  ${(gw*gh).toLocaleString()}颗  ·  ${colorMapSnap.length}色  ·  品牌: ${S.brand.toUpperCase()}  ·  ${new Date().toLocaleDateString('zh-CN')}`, PAD, 48);
+
+  const OX = PAD + RW;
+  const OY = HDR + RH;
+
+  // ── X axis ruler ──
+  ctx.fillStyle='rgba(255,126,179,.7)';
+  ctx.font='bold 9px "Courier New",monospace';
+  ctx.textAlign='center'; ctx.textBaseline='bottom';
+  for(let x=0;x<=gw;x+=5){
+    ctx.fillText(x, OX+x*CS, OY-4);
+    ctx.strokeStyle='rgba(255,126,179,.35)'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(OX+x*CS,OY-2); ctx.lineTo(OX+x*CS,OY); ctx.stroke();
+  }
+  // Label 'X'
+  ctx.fillStyle='rgba(255,126,179,.5)'; ctx.font='bold 11px Arial,sans-serif';
+  ctx.textAlign='center'; ctx.textBaseline='bottom';
+  ctx.fillText('X →', OX+GRID_W/2, OY-20);
+
+  // ── Y axis ruler ──
+  ctx.fillStyle='rgba(255,126,179,.7)';
+  ctx.font='bold 9px "Courier New",monospace';
+  ctx.textAlign='right'; ctx.textBaseline='middle';
+  for(let y=0;y<=gh;y+=5){
+    ctx.fillText(y, OX-5, OY+y*CS);
+    ctx.strokeStyle='rgba(255,126,179,.3)'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(OX-2,OY+y*CS); ctx.lineTo(OX,OY+y*CS); ctx.stroke();
+  }
+  // Label 'Y'
+  ctx.save();
+  ctx.translate(OX-30, OY+GRID_H/2);
+  ctx.rotate(-Math.PI/2);
+  ctx.fillStyle='rgba(255,126,179,.5)'; ctx.font='bold 11px Arial,sans-serif';
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('Y ↓', 0, 0);
+  ctx.restore();
+
+  // ── Draw cells ──
+  for(let y=0;y<gh;y++){for(let x=0;x<gw;x++){
+    const px=pixSnap[y*gw+x];
+    const cx=OX+x*CS, cy=OY+y*CS;
+    if(!px){ctx.fillStyle='rgba(255,255,255,.025)';ctx.fillRect(cx,cy,CS,CS);continue;}
+    const rgb=h2r(px.matched.h);
+    ctx.fillStyle=px.matched.h; ctx.fillRect(cx+1,cy+1,CS-2,CS-2);
+    // Top-left highlight
+    ctx.fillStyle=`rgba(${Math.min(255,rgb.r+50)},${Math.min(255,rgb.g+50)},${Math.min(255,rgb.b+50)},.2)`;
+    ctx.fillRect(cx+1,cy+1,CS-2,4);
+    // Hex label (full 7 chars)
+    const lumV=lum(rgb);
+    ctx.fillStyle=lumV>140?'rgba(0,0,0,.8)':'rgba(255,255,255,.9)';
+    ctx.font=`600 9px "Courier New",monospace`;
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(px.matched.h.toUpperCase(), cx+CS/2, cy+CS/2);
+  }}
+
+  // ── Grid lines ──
+  ctx.strokeStyle='rgba(255,255,255,.08)'; ctx.lineWidth=.5;
+  for(let x=0;x<=gw;x++){ctx.beginPath();ctx.moveTo(OX+x*CS,OY);ctx.lineTo(OX+x*CS,OY+GRID_H);ctx.stroke();}
+  for(let y=0;y<=gh;y++){ctx.beginPath();ctx.moveTo(OX,OY+y*CS);ctx.lineTo(OX+GRID_W,OY+y*CS);ctx.stroke();}
+  // Major (every 10)
+  ctx.strokeStyle='rgba(255,126,179,.3)'; ctx.lineWidth=1.5;
+  for(let x=0;x<=gw;x+=10){ctx.beginPath();ctx.moveTo(OX+x*CS,OY);ctx.lineTo(OX+x*CS,OY+GRID_H);ctx.stroke();}
+  for(let y=0;y<=gh;y+=10){ctx.beginPath();ctx.moveTo(OX,OY+y*CS);ctx.lineTo(OX+GRID_W,OY+y*CS);ctx.stroke();}
+
+  // ── LEGEND ──
+  const LY=OY+GRID_H+24;
+  ctx.fillStyle=grad; ctx.fillRect(PAD, LY-1, GRID_W+RW, 3);
+
+  ctx.fillStyle='#ff7eb3';
+  ctx.font='bold 17px Arial,sans-serif'; ctx.textAlign='left'; ctx.textBaseline='top';
+  ctx.fillText(`色号对照表 — ${colorMapSnap.length} 种颜色，合计 ${(gw*gh).toLocaleString()} 颗`, PAD, LY+6);
+
+  colorMapSnap.forEach((c,i)=>{
+    const col=i%LEG_COLS, row=Math.floor(i/LEG_COLS);
+    const lx=PAD+col*LEG_CW, ly=LY+36+row*LEG_RH;
+    const rgb=h2r(c.matched.h);
+
+    // Color swatch
+    ctx.fillStyle=c.matched.h;
+    ctx.beginPath();
+    ctx.roundRect?ctx.roundRect(lx,ly,30,30,4):ctx.rect(lx,ly,30,30);
+    ctx.fill();
+    // Index
+    ctx.fillStyle=lum(rgb)>140?'rgba(0,0,0,.85)':'rgba(255,255,255,.95)';
+    ctx.font='bold 9px "Courier New",monospace';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(i+1, lx+15, ly+15);
+
+    // Hex — main identifier, large
+    ctx.fillStyle='#e8e0f0'; ctx.font='bold 12px "Courier New",monospace';
+    ctx.textAlign='left'; ctx.textBaseline='top';
+    ctx.fillText(c.matched.h.toUpperCase(), lx+36, ly+1);
+
+    // Code + name
+    ctx.fillStyle='#a898c8'; ctx.font='10px "Courier New",monospace';
+    ctx.fillText(`${c.matched.c}  ${c.matched.n}`, lx+36, ly+15);
+
+    // Count (right-aligned within column)
+    ctx.fillStyle='#ffb347'; ctx.font='bold 10px "Courier New",monospace';
+    ctx.textAlign='right';
+    ctx.fillText(`${c.count}颗`, lx+LEG_CW-6, ly+6);
+  });
+
+  // Bottom bar
+  ctx.fillStyle=grad; ctx.fillRect(0,H-4,W,4);
+
+  // Download — create blob URL for memory safety
+  try {
+    bp.toBlob(blob=>{
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.href=url; a.download='blueprint.png'; a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),3000);
+      notify(`📄 蓝图导出成功！(${W}×${H}px)`);
+    },'image/png');
+  } catch(e) {
+    // Fallback
+    const a=document.createElement('a');
+    a.href=bp.toDataURL('image/png'); a.download='blueprint.png'; a.click();
+    notify('📄 蓝图已导出');
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+// PALETTE MODAL — with JSON import/export for persistence
+// ════════════════════════════════════════════════════════════
+let tmpDb=[];
+function openPaletteModal(){tmpDb=S.customPalette.map(c=>({...c}));renderDbList();document.getElementById('paletteModal').classList.add('open');}
+function closePaletteModal(){document.getElementById('paletteModal').classList.remove('open');}
+document.getElementById('paletteModal').addEventListener('click',e=>{if(e.target===document.getElementById('paletteModal'))closePaletteModal();});
+
+function renderDbList(){
+  const el=document.getElementById('dbList'); el.innerHTML='';
+  if(!tmpDb.length){el.innerHTML='<div style="font-size:11px;color:var(--muted);margin-bottom:8px">还没有颜色，可导入预设或添加</div>';}
+  tmpDb.forEach((c,i)=>{
+    const row=document.createElement('div'); row.className='dbentry';
+    row.innerHTML=`<input type="color" value="${c.h||c.hex||'#ff7eb3'}" data-i="${i}" class="dc"><input type="text" value="${c.n||c.name||''}" placeholder="名称" data-i="${i}" class="dn" style="max-width:85px"><input type="text" value="${c.c||c.code||''}" placeholder="色号" data-i="${i}" class="dcc" style="max-width:68px"><button class="xbtn" data-i="${i}">✕</button>`;
+    row.querySelector('.dc').addEventListener('input',e=>{tmpDb[+e.target.dataset.i].h=e.target.value;});
+    row.querySelector('.dn').addEventListener('input',e=>{tmpDb[+e.target.dataset.i].n=e.target.value;});
+    row.querySelector('.dcc').addEventListener('input',e=>{tmpDb[+e.target.dataset.i].c=e.target.value;});
+    row.querySelector('.xbtn').addEventListener('click',e=>{tmpDb.splice(+e.target.dataset.i,1);renderDbList();});
+    el.appendChild(row);
+  });
+}
+function addDbEntry(){tmpDb.push({n:'新颜色',c:'X01',h:'#ff7eb3'});renderDbList();}
+function importPreset(brand){
+  let items;
+  if(brand==='mard') items=getMardPalette(221).map(x=>({n:x.n,c:x.c,h:x.h}));
+  else items=(PALETTES[brand]||[]).map(x=>({n:x.n||x.name,c:x.c||x.code,h:x.h||x.hex}));
+  const existing=new Set(tmpDb.map(c=>c.h));
+  let added=0;
+  items.forEach(c=>{if(!existing.has(c.h)){tmpDb.push({...c});added++;}});
+  renderDbList(); notify(`导入 ${added} 个颜色`);
+}
+function clearDb(){tmpDb=[];renderDbList();}
+function saveDb(){
+  S.customPalette=tmpDb.filter(c=>c.n&&c.h);
+  try{localStorage.setItem('custom_palette',JSON.stringify(S.customPalette));}catch(e){}
+  closePaletteModal(); notify(`✅ 色号库已保存 (${S.customPalette.length}色) · 已存到本地`);
+}
+function exportDbJSON(){
+  const blob=new Blob([JSON.stringify(S.customPalette,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='my-palette.json'; a.click();
+  notify('📄 色号库已导出为 JSON 文件');
+}
+document.getElementById('importDbFile').addEventListener('change',e=>{
+  const file=e.target.files[0]; if(!file)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    try{
+      const data=JSON.parse(ev.target.result);
+      if(!Array.isArray(data))throw new Error('格式错误');
+      // Normalize fields
+      const normalized=data.map(c=>({n:c.n||c.name,c:c.c||c.code,h:c.h||c.hex})).filter(c=>c.n&&c.h);
+      tmpDb=[...normalized]; renderDbList(); notify(`已导入 ${normalized.length} 个颜色`);
+    }catch(err){notify('JSON 格式错误: '+err.message,true);}
+  };
+  r.readAsText(file); e.target.value='';
+});
+
+// ════════════════════════════════════════════════════════════
+// SIDEBAR TOGGLE (iPad / mobile)
+// ════════════════════════════════════════════════════════════
+const sidebar=document.getElementById('sidebar');
+const sidebarBg=document.getElementById('sidebarBg');
+document.getElementById('sidebarToggle').addEventListener('click',()=>{
+  sidebar.classList.toggle('open'); sidebarBg.classList.toggle('show');
+});
+sidebarBg.addEventListener('click',()=>{sidebar.classList.remove('open');sidebarBg.classList.remove('show');});
+
+// ════════════════════════════════════════════════════════════
+// INIT EMPTY STATE
+// ════════════════════════════════════════════════════════════
+(()=>{
+  const colors=['#ffb6c1','#ffd6e7','#c8e6fa','#b8f0c8','#ffe4b5','#dda0dd','#98f0d0','#ffc8c8','#c8c8ff','#f0f0a0'];
+  const g=document.getElementById('ebGrid');
+  for(let i=0;i<48;i++){const el=document.createElement('div');el.className='eb';
+    el.style.background=Math.random()>.4?colors[~~(Math.random()*colors.length)]:'#ffe0eb';
+    el.style.opacity=String(Math.random()*.28+.1);g.appendChild(el);}
+})();
+
+// ════════════════════════════════════════════════════════════
+// NOTIFY
+// ════════════════════════════════════════════════════════════
+let _nt=null;
+function notify(msg,err=false){
+  const el=document.getElementById('notif');
+  el.textContent=msg; el.className='notif show'+(err?' err':'');
+  clearTimeout(_nt); _nt=setTimeout(()=>el.classList.remove('show'),3200);
+}
+
+window.addEventListener('resize',()=>{if(S.pixelData)fitToView();});
+</script>
+</body>
+</html>
